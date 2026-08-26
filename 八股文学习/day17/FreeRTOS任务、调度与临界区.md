@@ -124,59 +124,43 @@ PendSV 切换流程简述：
 流程图：
 ```
                      TaskA正在运行
-                           │
-                           ▼
+	                       ↓
                   出现任务切换条件
-                           │
+                           ↓
           ┌────────────────┼────────────────┐
-          │                │                │
         SysTick         ISR唤醒任务       TaskA阻塞
-          │                │                │
           └────────────────┼────────────────┘
-                           ▼
+                           ↓
                     请求 PendSV
-                           │
-                           ▼
+						   ↓
                   ┌─────────────────┐
                   │ PendSV Handler  │
-                  └─────────────────┘│
-                           ▼
+                  └─────────────────┘
+						   ↓
              CPU自动保存 R0-R3,R12,LR,PC,xPSR
-                           │
-                           ▼
+						   ↓
               FreeRTOS保存 R4-R11
-                           │
-                           ▼
-             保存PSP到TaskA的TCB
-                           │
-                           ▼
+						   ↓
+             保存进程栈指针PSP到TaskA的TCB
+						   ↓
                  vTaskSwitchContext()
-                           │
-                           ▼
+						   ↓
                 找最高优先级Ready任务
-                           │
-                           ▼
-               pxCurrentTCB = TaskB
-                           │
-                           ▼
+						   ↓
+               pxCurrentTCB = TaskB (pxCurrentTCB为内核所有)
+						   ↓
                读取TaskB->pxTopOfStack
-                           │
-                           ▼
+						   ↓
                 恢复TaskB R4-R11
-                           │
-                           ▼
+						   ↓
                      更新PSP
-                           │
-                           ▼
+						   ↓
                      退出PendSV
-                           │
-                           ▼
+						   ↓
               CPU自动恢复其余寄存器
-                           │
-                           ▼
+						   ↓
                      恢复PC
-                           │
-                           ▼
+						   ↓
                    TaskB继续执行
 ```
 
