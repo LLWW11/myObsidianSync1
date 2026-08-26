@@ -34,7 +34,7 @@
             }
           },
           {
-            "id": "4373050a37939f84",
+            "id": "a13ca599273485da",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -115,8 +115,19 @@
               "icon": "lucide-bookmark",
               "title": "书签"
             }
+          },
+          {
+            "id": "642543070ed43dc3",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -238,6 +249,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "obsidian-git:Open Git source control": false,
       "random-note:开始漫游笔记": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
@@ -250,11 +262,11 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "4373050a37939f84",
+  "active": "642543070ed43dc3",
   "lastOpenFiles": [
+    "八股文学习/day18/RTOS同步通信与优先级反转.md",
     "四周学习计划_Todo.md",
     "八股文学习/day17/FreeRTOS任务、调度与临界区.md",
-    "八股文学习/day18/RTOS同步通信与优先级反转.md",
     "八股文学习/day18/消息队列与事件组.md",
     "八股文学习/day18/信号量与互斥锁对比.md",
     "八股文学习/day18/Day18记忆卡片.md",
