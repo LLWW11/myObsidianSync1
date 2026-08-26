@@ -57,8 +57,7 @@
               "title": "RTOS同步通信与优先级反转"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -220,7 +219,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "八股文学习/day18/RTOS同步通信与优先级反转.md",
+                "file": "四周学习计划_Todo.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -261,10 +260,10 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "a13ca599273485da",
+  "active": "a19720aa9b3bb9af",
   "lastOpenFiles": [
-    "四周学习计划_Todo.md",
     "八股文学习/day18/RTOS同步通信与优先级反转.md",
+    "四周学习计划_Todo.md",
     "八股文学习/day17/FreeRTOS任务、调度与临界区.md",
     "八股文学习/day18/消息队列与事件组.md",
     "八股文学习/day18/信号量与互斥锁对比.md",
