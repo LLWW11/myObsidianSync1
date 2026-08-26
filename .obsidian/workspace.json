@@ -63,7 +63,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "八股文学习/day18/RTOS同步通信与优先级反转.md",
+                "file": "八股文学习/day15/IIC.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": true,
@@ -78,7 +78,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "RTOS同步通信与优先级反转"
+              "title": "IIC"
             }
           }
         ],
@@ -244,7 +244,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "八股文学习/day18/RTOS同步通信与优先级反转.md",
+                "file": "八股文学习/day15/IIC.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -287,8 +287,8 @@
   },
   "active": "fe58c1ddb958bb41",
   "lastOpenFiles": [
-    "四周学习计划_Todo.md",
     "八股文学习/day18/RTOS同步通信与优先级反转.md",
+    "四周学习计划_Todo.md",
     "八股文学习/day17/FreeRTOS任务、调度与临界区.md",
     "八股文学习/day18/消息队列与事件组.md",
     "八股文学习/day18/信号量与互斥锁对比.md",
