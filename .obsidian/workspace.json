@@ -126,8 +126,7 @@
               "title": "Source Control"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -262,7 +261,7 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "642543070ed43dc3",
+  "active": "a13ca599273485da",
   "lastOpenFiles": [
     "八股文学习/day18/RTOS同步通信与优先级反转.md",
     "四周学习计划_Todo.md",
