@@ -108,7 +108,7 @@
 本质：保存当前任务现场到它的栈 → 更新 TCB → 从下一个任务的栈恢复现场。
 Cortex-M 上由 **PendSV 异常**完成（必须设为最低优先级，防止打断其他中断处理）。
 
-触发条件（必背）：
+触发条件：
 
 1. **SysTick 时钟节拍中断**：检查延时到期 / 时间片用完 → 触发 PendSV
 2. **更高优先级任务就绪（抢占）**：
@@ -120,7 +120,66 @@ Cortex-M 上由 **PendSV 异常**完成（必须设为最低优先级，防止�
 4. `vTaskDelete` / `vTaskSuspend` 删除或挂起自己
 
 PendSV 切换流程简述：
-进入异常硬件自动压栈 R0-R3,R12,LR,PC,xPSR → PendSV handler 软件压栈 R4-R11 → 保存 pxTopOfStack 到当前 TCB → 取最高就绪任务的 TCB → 恢复其寄存器 → 异常返回。
+进入异常硬件自动压栈 R0-R3,R12,LR,PC,xPSR → PendSV handler 软件压栈 R4-R11 → 保存 pxTopOfStack 到当前 TCB → Ready List中取最高优先级任务的 TCB → 恢复其寄存器 → 异常返回。
+流程图：
+```
+                     TaskA正在运行
+                           │
+                           ▼
+                  出现任务切换条件
+                           │
+          ┌────────────────┼────────────────┐
+          │                │                │
+        SysTick         ISR唤醒任务       TaskA阻塞
+          │                │                │
+          └────────────────┼────────────────┘
+                           ▼
+                    请求 PendSV
+                           │
+                           ▼
+                  ┌─────────────────┐
+                  │ PendSV Handler  │
+                  └─────────────────┘│
+                           ▼
+             CPU自动保存 R0-R3,R12,LR,PC,xPSR
+                           │
+                           ▼
+              FreeRTOS保存 R4-R11
+                           │
+                           ▼
+             保存PSP到TaskA的TCB
+                           │
+                           ▼
+                 vTaskSwitchContext()
+                           │
+                           ▼
+                找最高优先级Ready任务
+                           │
+                           ▼
+               pxCurrentTCB = TaskB
+                           │
+                           ▼
+               读取TaskB->pxTopOfStack
+                           │
+                           ▼
+                恢复TaskB R4-R11
+                           │
+                           ▼
+                     更新PSP
+                           │
+                           ▼
+                     退出PendSV
+                           │
+                           ▼
+              CPU自动恢复其余寄存器
+                           │
+                           ▼
+                     恢复PC
+                           │
+                           ▼
+                   TaskB继续执行
+```
+
 
 ---
 
