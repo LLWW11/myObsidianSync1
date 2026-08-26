@@ -56,8 +56,33 @@
               "icon": "lucide-file",
               "title": "RTOS同步通信与优先级反转"
             }
+          },
+          {
+            "id": "fe58c1ddb958bb41",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "八股文学习/day18/RTOS同步通信与优先级反转.md",
+                "mode": "preview",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "RTOS同步通信与优先级反转"
+            }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -219,7 +244,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "四周学习计划_Todo.md",
+                "file": "八股文学习/day18/RTOS同步通信与优先级反转.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -260,10 +285,10 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "a19720aa9b3bb9af",
+  "active": "fe58c1ddb958bb41",
   "lastOpenFiles": [
-    "八股文学习/day18/RTOS同步通信与优先级反转.md",
     "四周学习计划_Todo.md",
+    "八股文学习/day18/RTOS同步通信与优先级反转.md",
     "八股文学习/day17/FreeRTOS任务、调度与临界区.md",
     "八股文学习/day18/消息队列与事件组.md",
     "八股文学习/day18/信号量与互斥锁对比.md",
