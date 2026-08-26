@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1786415923620-6pbseyxot",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1786415923659-0pbjnfb",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1786415923617-am1tioh",
+      "timestamp": 1786415923617,
+      "rawDisplayText": "@一些简单的练习/ 你来看一下这个代码，我写的一些链表相关的操作正确吗",
+      "canonicalText": "@一些简单的练习/ 你来看一下这个代码，我写的一些链表相关的操作正确吗",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        }
+      },
+      "images": [],
+      "contentDigest": "dc3c8710a6be6ad1927b946c34818473aacd84bb9c94cd5e0f7e6a70f26f27e2",
+      "providerAssistantMessageId": "msg_feeb46932001K7vWzFifS1lwTB"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1786416416088-2f27yai",
+      "userTurnOrdinal": 2,
+      "state": "accepted",
+      "localMessageId": "msg-1786416416082-itsjs64",
+      "timestamp": 1786416416082,
+      "rawDisplayText": "写一份简装且简洁的代码到day8/下分别用C和C++写一遍",
+      "canonicalText": "写一份简装且简洁的代码到day8/下分别用C和C++写一遍",
+      "images": [],
+      "contentDigest": "25ddd3fe2f2b343c3b71b7437496feae205effb7b53165baac77e5ef2f57f3cc",
+      "providerAssistantMessageId": "msg_feeb92712001MK9dLh3jvmYkz3"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1786416584466-49hj4ee",
+      "userTurnOrdinal": 3,
+      "state": "accepted",
+      "localMessageId": "msg-1786416584459-cos4v6q",
+      "timestamp": 1786416584459,
+      "rawDisplayText": "写成markdown不要写成.c/.cpp",
+      "canonicalText": "写成markdown不要写成.c/.cpp",
+      "images": [],
+      "contentDigest": "5654351d7f0e0a30ed54b708acc512ba2df99c473393633732357f09693518ea",
+      "providerAssistantMessageId": "msg_feeba76f0001Jl8JdSZyLxMLEG"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1786417427960-pa7xbyk",
+      "userTurnOrdinal": 4,
+      "state": "accepted",
+      "localMessageId": "msg-1786417427952-zmtzlcp",
+      "timestamp": 1786417427952,
+      "rawDisplayText": "你觉得C++的这个有必要使用模版类吗，这样子是不是直接使用C++自带的STL容器就行？",
+      "canonicalText": "你觉得C++的这个有必要使用模版类吗，这样子是不是直接使用C++自带的STL容器就行？",
+      "images": [],
+      "contentDigest": "ff988a62b55a991acc67d4dcc27757a96b56e1939489d9829efc510afd7c0788",
+      "providerAssistantMessageId": "msg_feec6e79a001dPlM12158NIu5w"
+    }
+  ]
+}

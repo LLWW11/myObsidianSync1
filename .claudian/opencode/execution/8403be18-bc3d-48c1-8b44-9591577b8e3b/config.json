@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "claudian-execution-passive": {
+      "description": "Claudian passive execution agent.",
+      "mode": "primary",
+      "permission": {
+        "*": "deny",
+        "external_directory": "deny"
+      },
+      "prompt": "{file:E:\\8月份计划\\秋招\\.claudian\\opencode\\execution\\8403be18-bc3d-48c1-8b44-9591577b8e3b\\system.md}"
+    }
+  },
+  "default_agent": "claudian-execution-passive"
+}

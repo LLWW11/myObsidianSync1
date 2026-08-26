@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1787558483713-iguqm6fp9",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787558483747-a3k0wq3",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1787558483711-yzwxqec",
+      "timestamp": 1787558483711,
+      "rawDisplayText": "将这些东西简单讲解一下",
+      "canonicalText": "将这些东西简单讲解一下",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        },
+        "editorSelection": {
+          "notePath": "四周学习计划_Todo.md",
+          "mode": "selection",
+          "selectedText": "区分程序、进程和线程\n掌握进程的常见状态及状态转换\n理解上下文切换的内容和开销\n区分用户态与内核态\n理解系统调用、异常和中断\n掌握虚拟内存、页表、缺页异常的基本概念\n复习常见进程调度算法",
+          "lineCount": 7
+        }
+      },
+      "images": [],
+      "contentDigest": "c0adf8673614e4cd8e64e97bf9f8c5849e0d2cfe28bf52cc952bb83c39c89384",
+      "providerAssistantMessageId": "msg_032c9f209001v1pTDNZAOafLVb"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787558689099-5ungyfl",
+      "userTurnOrdinal": 2,
+      "state": "accepted",
+      "localMessageId": "msg-1787558689095-tq7jc41",
+      "timestamp": 1787558689095,
+      "rawDisplayText": "整理成笔记写到八股文学习/day16",
+      "canonicalText": "整理成笔记写到八股文学习/day16",
+      "images": [],
+      "contentDigest": "706938007223f5427b66eddd216b8d96d886b6b1249f0504057df77db19d7875",
+      "providerAssistantMessageId": "msg_032cd507f001182tutOvOkSEWC"
+    }
+  ]
+}

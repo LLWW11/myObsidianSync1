@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1787304033768-705cp5u9c",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787304033797-dfy87ik",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1787304033766-m2fkyte",
+      "timestamp": 1787304033766,
+      "rawDisplayText": "详解一下SPI协议",
+      "canonicalText": "详解一下SPI协议",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        }
+      },
+      "images": [],
+      "contentDigest": "7341cfe16f20db81b44f54bfab5e7f72929ff52218842d88f7c0b2b34849f3b2",
+      "providerAssistantMessageId": "msg_026c470c1001FKRMC9smihDVj3"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787450918233-7hd2k7n",
+      "userTurnOrdinal": 2,
+      "state": "accepted",
+      "localMessageId": "msg-1787450918227-akai9kf",
+      "timestamp": 1787450918227,
+      "rawDisplayText": "将上述内容整理成笔记写到八股文学习/day15",
+      "canonicalText": "将上述内容整理成笔记写到八股文学习/day15",
+      "images": [],
+      "contentDigest": "ea6bcb90c8c13bfa1d42b4d625a98299224969db92c9c500fdcbd8a169adfc32",
+      "providerAssistantMessageId": "msg_02c612e31001Xl6BiQgSHPZifX"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787550783910-icj402z",
+      "userTurnOrdinal": 1,
+      "state": "staged",
+      "localMessageId": "msg-1787550783870-z4viw0k",
+      "timestamp": 1787550783870,
+      "rawDisplayText": "CAN、RS485、USB 等协议的基本定位，讲解一下",
+      "canonicalText": "CAN、RS485、USB 等协议的基本定位，讲解一下",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        },
+        "editorSelection": {
+          "notePath": "四周学习计划_Todo.md",
+          "mode": "selection",
+          "selectedText": " CAN、RS485、USB 等协议的基本定位",
+          "lineCount": 1
+        }
+      },
+      "images": [],
+      "contentDigest": "0e9ffcb69a368f0a58381c017dd55b207b26c09b48755fd9992333fe4aaaa275"
+    }
+  ]
+}

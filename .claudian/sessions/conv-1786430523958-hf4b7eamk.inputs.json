@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1786430523958-hf4b7eamk",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1786430523986-w8utzgc",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1786430523956-d1p5o3s",
+      "timestamp": 1786430523956,
+      "rawDisplayText": "详细讲解一下二叉树的前中后序遍历",
+      "canonicalText": "详细讲解一下二叉树的前中后序遍历",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        }
+      },
+      "images": [],
+      "contentDigest": "8508ff0229182f480d376c7ac9d6ffb73b66a9d833bfe981621ee2115d719417",
+      "providerAssistantMessageId": "msg_fef8e9ff50010dR3m1aWOrWzAA"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1786432218677-cwpl12a",
+      "userTurnOrdinal": 2,
+      "state": "accepted",
+      "localMessageId": "msg-1786432218671-04b9a0v",
+      "timestamp": 1786432218671,
+      "rawDisplayText": "把这篇整理成一份笔记，放到day9/下",
+      "canonicalText": "把这篇整理成一份笔记，放到day9/下",
+      "images": [],
+      "contentDigest": "968c64a11edf5235d3f2e1b6fc2a1ce627804b0dfc766da6d87a3dc4eeadb697",
+      "providerAssistantMessageId": "msg_fefa9a497001FP5JZOvTp0rO6e"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1786671791733-sly87jn",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1786671791693-gugsgi1",
+      "timestamp": 1786671791693,
+      "rawDisplayText": "详细讲解一下什么是大端模式什么是小端模式",
+      "canonicalText": "详细讲解一下什么是大端模式什么是小端模式",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        }
+      },
+      "images": [],
+      "contentDigest": "30ca79648a668096e2bd322f07489f958caf7d7162238cb7bd9a8890f212264b"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1786671964971-n4a83w7",
+      "userTurnOrdinal": 2,
+      "state": "staged",
+      "localMessageId": "msg-1786671964968-ld3vz6d",
+      "timestamp": 1786671964968,
+      "rawDisplayText": "详细讲解一下什么是大端模式什么是小端模式",
+      "canonicalText": "详细讲解一下什么是大端模式什么是小端模式",
+      "images": [],
+      "contentDigest": "30ca79648a668096e2bd322f07489f958caf7d7162238cb7bd9a8890f212264b"
+    }
+  ]
+}

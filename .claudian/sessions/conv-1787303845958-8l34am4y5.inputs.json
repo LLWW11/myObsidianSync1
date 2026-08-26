@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1787303845958-8l34am4y5",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787303845983-6gg8dyb",
+      "userTurnOrdinal": 1,
+      "state": "staged",
+      "localMessageId": "msg-1787303845956-kvvgpgz",
+      "timestamp": 1787303845956,
+      "rawDisplayText": "详解一下SPI协议",
+      "canonicalText": "详解一下SPI协议",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        }
+      },
+      "images": [],
+      "contentDigest": "7341cfe16f20db81b44f54bfab5e7f72929ff52218842d88f7c0b2b34849f3b2"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787304025432-82g2a7q",
+      "userTurnOrdinal": 1,
+      "state": "staged",
+      "localMessageId": "msg-1787304025402-7656atl",
+      "timestamp": 1787304025402,
+      "rawDisplayText": "详解一下SPI协议",
+      "canonicalText": "详解一下SPI协议",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        }
+      },
+      "images": [],
+      "contentDigest": "7341cfe16f20db81b44f54bfab5e7f72929ff52218842d88f7c0b2b34849f3b2"
+    }
+  ]
+}

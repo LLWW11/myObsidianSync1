@@ -1,0 +1,25 @@
+{
+  "id": "conv-1787638960426-a6gdp41d7",
+  "providerId": "opencode",
+  "title": "详细讲解一下这些内容",
+  "titleGenerationStatus": "pending",
+  "createdAt": 1787638960433,
+  "lastActivityAt": 1787639043222,
+  "sessionId": "ses_fc86a2688ffe5V3chK8d5IXcB3",
+  "selectedModel": "opencode:opencode/hy3-free",
+  "providerState": {
+    "databasePath": "C:\\Users\\lw\\AppData\\Roaming\\opencode\\opencode.db",
+    "nativeConversationContextEstablished": true
+  },
+  "currentNote": "四周学习计划_Todo.md",
+  "usage": {
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "contextTokens": 23129,
+    "contextWindow": 190000,
+    "contextWindowIsAuthoritative": true,
+    "inputTokens": 0,
+    "model": "opencode/hy3-free",
+    "percentage": 12
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1787142805015-yogck8kj8",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787142805058-yar0jeq",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1787142805010-coddvqe",
+      "timestamp": 1787142805010,
+      "rawDisplayText": "stm32f1中ADC 的三种工作方式",
+      "canonicalText": "stm32f1中ADC 的三种工作方式",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        }
+      },
+      "images": [],
+      "contentDigest": "dcf0dd58f400189923f19a57e16489a6247a2cebc35bbc48b0088a475d7484cd",
+      "providerAssistantMessageId": "msg_01a033ad2001sz8ZNah5d30NIX"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787142888170-0lkojst",
+      "userTurnOrdinal": 2,
+      "state": "accepted",
+      "localMessageId": "msg-1787142888166-qwy12hm",
+      "timestamp": 1787142888166,
+      "rawDisplayText": "整理成笔记，写到八股文学习/day15下",
+      "canonicalText": "整理成笔记，写到八股文学习/day15下",
+      "images": [],
+      "contentDigest": "ec13a28f8872bfb7a9f8bfa2fa9b6644566c0a8729e059c5ccef18bccee88405",
+      "providerAssistantMessageId": "msg_01a05021a001D6raWye4TnejMF"
+    }
+  ]
+}

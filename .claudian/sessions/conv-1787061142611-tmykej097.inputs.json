@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1787061142611-tmykej097",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787061142665-x51ah3e",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1787061142608-tjn2ea2",
+      "timestamp": 1787061142608,
+      "rawDisplayText": "硬中断、软中断及中断上下文限制是什么？讲解一下",
+      "canonicalText": "硬中断、软中断及中断上下文限制是什么？讲解一下",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        }
+      },
+      "images": [],
+      "contentDigest": "15eea32f6bafa9a0892be840707ec7e4a8a027c59ea7188360c99c831aff2584",
+      "providerAssistantMessageId": "msg_015251f0d001cQqqMP27bcOu3A"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787104128316-s6oi4qs",
+      "userTurnOrdinal": 2,
+      "state": "accepted",
+      "localMessageId": "msg-1787104128309-io418pr",
+      "timestamp": 1787104128309,
+      "rawDisplayText": "将这些写到一份笔记中，保存在day14/",
+      "canonicalText": "将这些写到一份笔记中，保存在day14/",
+      "images": [],
+      "contentDigest": "d4f32102d1d682a7a89641045831f6cab81f78266e8d88a2d660725764979468",
+      "providerAssistantMessageId": "msg_017b571b200103qYaA5r15nVSH"
+    }
+  ]
+}

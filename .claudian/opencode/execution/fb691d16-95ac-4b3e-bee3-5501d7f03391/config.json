@@ -1,0 +1,29 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "build": {
+      "prompt": "{file:E:\\8月份计划\\Obsidian\\.claudian\\opencode\\execution\\fb691d16-95ac-4b3e-bee3-5501d7f03391\\system.md}"
+    },
+    "claudian-yolo": {
+      "mode": "primary",
+      "permission": {
+        "plan_enter": "allow",
+        "question": "allow"
+      },
+      "prompt": "{file:E:\\8月份计划\\Obsidian\\.claudian\\opencode\\execution\\fb691d16-95ac-4b3e-bee3-5501d7f03391\\system.md}"
+    },
+    "claudian-safe": {
+      "mode": "primary",
+      "permission": {
+        "plan_enter": "allow",
+        "question": "allow",
+        "bash": "ask",
+        "edit": "ask"
+      },
+      "prompt": "{file:E:\\8月份计划\\Obsidian\\.claudian\\opencode\\execution\\fb691d16-95ac-4b3e-bee3-5501d7f03391\\system.md}"
+    },
+    "plan": {
+      "prompt": "{file:E:\\8月份计划\\Obsidian\\.claudian\\opencode\\execution\\fb691d16-95ac-4b3e-bee3-5501d7f03391\\system.md}"
+    }
+  }
+}

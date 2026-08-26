@@ -1,0 +1,25 @@
+{
+  "id": "conv-1787666524904-jvpisjly9",
+  "providerId": "opencode",
+  "title": "深入剖析FreeRTOS",
+  "titleGenerationStatus": "success",
+  "createdAt": 1787666524909,
+  "lastActivityAt": 1787670551547,
+  "sessionId": "ses_fc6c58c84ffeGg2oElizh1mQnL",
+  "selectedModel": "opencode:opencode/x-preview-f-free",
+  "providerState": {
+    "databasePath": "C:\\Users\\lw\\AppData\\Roaming\\opencode\\opencode.db",
+    "nativeConversationContextEstablished": true
+  },
+  "currentNote": "四周学习计划_Todo.md",
+  "usage": {
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "contextTokens": 38114,
+    "contextWindow": 1000000,
+    "contextWindowIsAuthoritative": true,
+    "inputTokens": 0,
+    "model": "opencode/x-preview-f-free",
+    "percentage": 4
+  }
+}

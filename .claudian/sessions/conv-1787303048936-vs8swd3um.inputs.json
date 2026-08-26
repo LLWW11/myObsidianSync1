@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1787303048936-vs8swd3um",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787303048965-4kmpnzn",
+      "userTurnOrdinal": 1,
+      "state": "staged",
+      "localMessageId": "msg-1787303048933-gxx4r4n",
+      "timestamp": 1787303048933,
+      "rawDisplayText": "详解一下SPI",
+      "canonicalText": "详解一下SPI",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        }
+      },
+      "images": [],
+      "contentDigest": "0770b46e19da03b0c58a1c219d43cdf140794b74e6508b2c31dc3412a79cd3d7"
+    }
+  ]
+}

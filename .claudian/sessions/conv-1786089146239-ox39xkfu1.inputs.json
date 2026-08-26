@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1786089146239-ox39xkfu1",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1786089146273-oet5dwa",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1786089146235-u5fpi9s",
+      "timestamp": 1786089146235,
+      "rawDisplayText": "现在，你来为我生成一份测试题，测试day1~day7的学习成果",
+      "canonicalText": "现在，你来为我生成一份测试题，测试day1~day7的学习成果",
+      "images": [],
+      "contentDigest": "c2f2c21604e972b7997c4454af33177f771d9fa0090ee31677ff60fb44268b74",
+      "providerAssistantMessageId": "msg_fdb439cd5001OUq59xmVpA2ZaW"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1786415881621-m0lg0n8",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1786415881586-wee607e",
+      "timestamp": 1786415881586,
+      "rawDisplayText": "@一些简单的练习/ 你来看一下这个代码，我写的一些链表相关的操作正确吗",
+      "canonicalText": "@一些简单的练习/ 你来看一下这个代码，我写的一些链表相关的操作正确吗",
+      "images": [],
+      "contentDigest": "dc3c8710a6be6ad1927b946c34818473aacd84bb9c94cd5e0f7e6a70f26f27e2"
+    }
+  ]
+}

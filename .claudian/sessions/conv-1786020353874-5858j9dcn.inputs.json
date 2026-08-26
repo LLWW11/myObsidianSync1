@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1786020353874-5858j9dcn",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1786020353897-5h35p6o",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1786020353872-uayzdcx",
+      "timestamp": 1786020353872,
+      "rawDisplayText": "将day1~day5的那些笔记没有关联的也关联一下",
+      "canonicalText": "将day1~day5的那些笔记没有关联的也关联一下",
+      "images": [],
+      "contentDigest": "cff86ad7b96c5453cfe42bbd10a7921bd6790a34c011ed1487ae5ba4f8836c72",
+      "providerAssistantMessageId": "msg_fd71ffdbd001lXHFwZZxNPepEa"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "conv-1786070320587-dn1sberys",
+  "providerId": "opencode",
+  "title": "比较C++标准容器",
+  "titleGenerationStatus": "success",
+  "createdAt": 1786070320591,
+  "lastActivityAt": 1786072568769,
+  "sessionId": "ses_025e9b1b5ffe7k4iHN2NiAUcV0",
+  "selectedModel": "opencode:opencode/deepseek-v4-flash-free",
+  "providerState": {
+    "databasePath": "C:\\Users\\lw\\AppData\\Roaming\\opencode\\opencode.db",
+    "nativeConversationContextEstablished": true
+  },
+  "usage": {
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "contextTokens": 32348,
+    "contextWindow": 200000,
+    "contextWindowIsAuthoritative": true,
+    "inputTokens": 0,
+    "model": "opencode/deepseek-v4-flash-free",
+    "percentage": 16
+  }
+}

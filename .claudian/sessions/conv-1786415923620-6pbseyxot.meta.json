@@ -1,0 +1,24 @@
+{
+  "id": "conv-1786415923620-6pbseyxot",
+  "providerId": "opencode",
+  "title": "审查链表操作代码正确性",
+  "titleGenerationStatus": "success",
+  "createdAt": 1786415923632,
+  "lastActivityAt": 1786417473195,
+  "sessionId": "ses_011503687ffeKN71qPfdgeUKBH",
+  "selectedModel": "opencode:opencode/deepseek-v4-flash-free",
+  "providerState": {
+    "databasePath": "C:\\Users\\lw\\AppData\\Roaming\\opencode\\opencode.db",
+    "nativeConversationContextEstablished": true
+  },
+  "usage": {
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "contextTokens": 73899,
+    "contextWindow": 200000,
+    "contextWindowIsAuthoritative": true,
+    "inputTokens": 0,
+    "model": "opencode/deepseek-v4-flash-free",
+    "percentage": 37
+  }
+}

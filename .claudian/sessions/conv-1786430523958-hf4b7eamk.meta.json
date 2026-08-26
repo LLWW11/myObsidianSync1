@@ -1,0 +1,25 @@
+{
+  "id": "conv-1786430523958-hf4b7eamk",
+  "providerId": "opencode",
+  "title": "详细讲解大端模式与小端模式",
+  "titleGenerationStatus": "success",
+  "createdAt": 1786430523961,
+  "lastActivityAt": 1786671966890,
+  "sessionId": "ses_010716d51ffexyfomr3kOWdu1v",
+  "selectedModel": "opencode:zhipuai/glm-4.7-flash",
+  "providerState": {
+    "databasePath": "C:\\Users\\lw\\AppData\\Roaming\\opencode\\opencode.db",
+    "nativeConversationContextEstablished": true
+  },
+  "currentNote": "四周学习计划_Todo.md",
+  "usage": {
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "contextTokens": 35923,
+    "contextWindow": 200000,
+    "contextWindowIsAuthoritative": false,
+    "inputTokens": 0,
+    "model": "opencode:zhipuai/glm-4.7-flash",
+    "percentage": 18
+  }
+}

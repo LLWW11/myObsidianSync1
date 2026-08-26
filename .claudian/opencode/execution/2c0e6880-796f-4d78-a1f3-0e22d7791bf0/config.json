@@ -1,0 +1,29 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "build": {
+      "prompt": "{file:E:\\8月份计划\\秋招\\.claudian\\opencode\\execution\\2c0e6880-796f-4d78-a1f3-0e22d7791bf0\\system.md}"
+    },
+    "claudian-yolo": {
+      "mode": "primary",
+      "permission": {
+        "plan_enter": "allow",
+        "question": "allow"
+      },
+      "prompt": "{file:E:\\8月份计划\\秋招\\.claudian\\opencode\\execution\\2c0e6880-796f-4d78-a1f3-0e22d7791bf0\\system.md}"
+    },
+    "claudian-safe": {
+      "mode": "primary",
+      "permission": {
+        "plan_enter": "allow",
+        "question": "allow",
+        "bash": "ask",
+        "edit": "ask"
+      },
+      "prompt": "{file:E:\\8月份计划\\秋招\\.claudian\\opencode\\execution\\2c0e6880-796f-4d78-a1f3-0e22d7791bf0\\system.md}"
+    },
+    "plan": {
+      "prompt": "{file:E:\\8月份计划\\秋招\\.claudian\\opencode\\execution\\2c0e6880-796f-4d78-a1f3-0e22d7791bf0\\system.md}"
+    }
+  }
+}

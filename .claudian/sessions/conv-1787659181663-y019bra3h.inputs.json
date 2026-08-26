@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1787659181663-y019bra3h",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787659181701-lwwjuzn",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1787659181661-o52v355",
+      "timestamp": 1787659181661,
+      "rawDisplayText": "详细讲解一下FreeRTOS中的这些内容",
+      "canonicalText": "详细讲解一下FreeRTOS中的这些内容",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        },
+        "editorSelection": {
+          "notePath": "四周学习计划_Todo.md",
+          "mode": "selection",
+          "selectedText": "复习任务控制块和任务栈\n掌握就绪、运行、阻塞、挂起状态\n理解抢占式调度、时间片和优先级\n掌握任务切换的触发条件\n复习临界区和关中断的区别\n理解中断服务函数中的操作限制",
+          "lineCount": 6
+        }
+      },
+      "images": [],
+      "contentDigest": "ee5dc7ec0bb311d73f116fd85cc2ff96ae830f95b9a41e34d1fa4092a27426a2"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787661314349-7jt61gr",
+      "userTurnOrdinal": 2,
+      "state": "staged",
+      "localMessageId": "msg-1787661314326-ygev6hs",
+      "timestamp": 1787661314326,
+      "rawDisplayText": "详细讲解一下FreeRTOS中的这些内容",
+      "canonicalText": "详细讲解一下FreeRTOS中的这些内容",
+      "context": {
+        "editorSelection": {
+          "notePath": "四周学习计划_Todo.md",
+          "mode": "selection",
+          "selectedText": "复习任务控制块和任务栈\n掌握就绪、运行、阻塞、挂起状态\n理解抢占式调度、时间片和优先级\n掌握任务切换的触发条件\n复习临界区和关中断的区别\n理解中断服务函数中的操作限制",
+          "lineCount": 6
+        }
+      },
+      "images": [],
+      "contentDigest": "ee5dc7ec0bb311d73f116fd85cc2ff96ae830f95b9a41e34d1fa4092a27426a2"
+    }
+  ]
+}

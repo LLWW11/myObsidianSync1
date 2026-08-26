@@ -1,0 +1,24 @@
+{
+  "id": "conv-1786016947020-3yjemwpkl",
+  "providerId": "opencode",
+  "title": "生成对话标题摘要",
+  "titleGenerationStatus": "success",
+  "createdAt": 1786016947024,
+  "lastActivityAt": 1786020341921,
+  "sessionId": "ses_029181c09ffe3MBvPGQd2snBeX",
+  "selectedModel": "opencode:opencode/deepseek-v4-flash-free",
+  "providerState": {
+    "databasePath": "C:\\Users\\lw\\AppData\\Roaming\\opencode\\opencode.db",
+    "nativeConversationContextEstablished": true
+  },
+  "usage": {
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "contextTokens": 45087,
+    "contextWindow": 200000,
+    "contextWindowIsAuthoritative": true,
+    "inputTokens": 0,
+    "model": "opencode/deepseek-v4-flash-free",
+    "percentage": 23
+  }
+}
