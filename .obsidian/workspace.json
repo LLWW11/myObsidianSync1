@@ -34,7 +34,7 @@
             }
           },
           {
-            "id": "a13ca599273485da",
+            "id": "74b3aab6b2358222",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -56,33 +56,8 @@
               "icon": "lucide-file",
               "title": "RTOS同步通信与优先级反转"
             }
-          },
-          {
-            "id": "fe58c1ddb958bb41",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "八股文学习/day15/IIC.md",
-                "mode": "preview",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "IIC"
-            }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -244,7 +219,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "八股文学习/day15/IIC.md",
+                "file": "四周学习计划_Todo.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -285,10 +260,14 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "fe58c1ddb958bb41",
+  "active": "a19720aa9b3bb9af",
   "lastOpenFiles": [
     "八股文学习/day18/RTOS同步通信与优先级反转.md",
     "四周学习计划_Todo.md",
+    "八股文学习/day16/操作系统基础.md",
+    "八股文学习/字符设备驱动编写流程.md",
+    "八股文学习/day1-day7综合测试.md",
+    "八股文学习/day15/IIC.md",
     "八股文学习/day17/FreeRTOS任务、调度与临界区.md",
     "八股文学习/day18/消息队列与事件组.md",
     "八股文学习/day18/信号量与互斥锁对比.md",
@@ -298,12 +277,8 @@
     "八股文学习/day18/生产者消费者模型.md",
     "八股文学习/day18/优先级反转、继承与天花板.md",
     "八股文学习/day15/ADC.md",
-    "八股文学习/day15/IIC.md",
-    "八股文学习/day16/操作系统基础.md",
     "figure/SPI.png",
     "八股文学习/day15/SPI.md",
-    "八股文学习/字符设备驱动编写流程.md",
-    "八股文学习/day1-day7综合测试.md",
     "八股文学习/day21",
     "八股文学习/day20",
     "八股文学习/day19",
