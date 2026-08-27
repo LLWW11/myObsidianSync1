@@ -25,6 +25,19 @@
       "images": [],
       "contentDigest": "eb222a1df5b4d8343def1191886dff7fba3c5d353aefb4523dc63c956bfe62a8",
       "providerAssistantMessageId": "msg_040fabd9f001bzhTdmuu3q5amV"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787797089091-60umv5e",
+      "userTurnOrdinal": 2,
+      "state": "accepted",
+      "localMessageId": "msg-1787797089085-rwj4815",
+      "timestamp": 1787797089085,
+      "rawDisplayText": "将上述内容整理到 八股文学习/day19中去",
+      "canonicalText": "将上述内容整理到 八股文学习/day19中去",
+      "images": [],
+      "contentDigest": "240862aa7c57f691596de320194deddead13665df70731b79de5383b6ab23a5d",
+      "providerAssistantMessageId": "msg_04103fe83001WBEKzPABKYJ2lU"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "title": "讲解这些",
   "titleGenerationStatus": "success",
   "createdAt": 1787796557154,
-  "lastActivityAt": 1787796598259,
+  "lastActivityAt": 1787797185016,
   "sessionId": "ses_fbf0565a4ffeDfBQTTg6L2e3vH",
   "selectedModel": "opencode:opencode/hy3-free",
   "providerState": {
@@ -15,11 +15,11 @@
   "usage": {
     "cacheCreationInputTokens": 0,
     "cacheReadInputTokens": 0,
-    "contextTokens": 22959,
+    "contextTokens": 29417,
     "contextWindow": 190000,
     "contextWindowIsAuthoritative": true,
     "inputTokens": 0,
-    "model": "opencode/x-preview-f-free",
-    "percentage": 12
+    "model": "opencode/mimo-v2.5-free",
+    "percentage": 15
   }
 }

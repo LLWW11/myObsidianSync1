@@ -1,7 +1,7 @@
 {
   "userName": "",
   "permissionMode": "yolo",
-  "model": "opencode:opencode/x-preview-f-free",
+  "model": "opencode:opencode/mimo-v2.5-free",
   "thinkingBudget": "high",
   "effortLevel": "high",
   "serviceTier": "default",
@@ -117,20 +117,6 @@
             "label": "Xhigh",
             "value": "xhigh"
           }
-        ],
-        "opencode/x-preview-f-free": [
-          {
-            "label": "Low",
-            "value": "low"
-          },
-          {
-            "label": "High",
-            "value": "high"
-          },
-          {
-            "label": "Max",
-            "value": "max"
-          }
         ]
       },
       "visibleModels": [
@@ -138,7 +124,6 @@
         "opencode/hy3-free",
         "opencode/muse-spark-1.2-contributor-free",
         "opencode/nemotron-3-ultra-free",
-        "opencode/x-preview-f-free",
         "opencode/big-pickle"
       ]
     },
@@ -158,14 +143,16 @@
   "settingsProvider": "opencode",
   "savedProviderModel": {
     "claude": "haiku",
-    "opencode": "opencode:opencode/x-preview-f-free"
+    "opencode": "opencode:opencode/mimo-v2.5-free"
   },
   "savedProviderEffort": {
     "claude": "high",
     "opencode": "high"
   },
   "savedProviderServiceTier": {},
-  "savedProviderThinkingBudget": {},
+  "savedProviderThinkingBudget": {
+    "opencode": "high"
+  },
   "savedProviderPermissionMode": {
     "claude": "yolo",
     "opencode": "yolo"
