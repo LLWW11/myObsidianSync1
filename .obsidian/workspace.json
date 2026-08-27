@@ -63,7 +63,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "八股文学习/day19/TCP协议详解.md",
+                "file": "C++学习/03-命名空间与Lambda.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": true,
@@ -78,7 +78,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "TCP协议详解"
+              "title": "03-命名空间与Lambda"
             }
           }
         ],
@@ -244,7 +244,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "八股文学习/day19/TCP协议详解.md",
+                "file": "C++学习/03-命名空间与Lambda.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -287,9 +287,11 @@
   },
   "active": "f75efe4c6a0d61b5",
   "lastOpenFiles": [
+    "C++学习/11-函数模板.md",
+    "C++学习/03-命名空间与Lambda.md",
+    "八股文学习/day19/TCP协议详解.md",
     "README.md",
     "Socket笔记/TCP-1.md",
-    "八股文学习/day19/TCP协议详解.md",
     "四周学习计划_Todo.md",
     "Socket笔记/TCP-2.md",
     "Socket笔记/Socket.md",
@@ -323,8 +325,6 @@
     "新建文件夹",
     "SPI.png",
     "Pasted image 20260824134636.png",
-    "八股文学习/day14/中断.md",
-    "八股文学习/day2/变量与修饰.md",
     "day14",
     "未命名.canvas"
   ]
