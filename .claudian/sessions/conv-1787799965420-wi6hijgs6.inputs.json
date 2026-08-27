@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1787799965420-wi6hijgs6",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787799965449-2d1w3tb",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1787799965417-jgt8fsq",
+      "timestamp": 1787799965417,
+      "rawDisplayText": "详细讲解一下这些",
+      "canonicalText": "详细讲解一下这些",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        },
+        "editorSelection": {
+          "notePath": "四周学习计划_Todo.md",
+          "mode": "selection",
+          "selectedText": "掌握 TCP 三次握手和四次挥手\n理解 TIME_WAIT 与 CLOSE_WAIT\n掌握序列号、确认号、重传、滑动窗口和拥塞控制的基本作用",
+          "lineCount": 3
+        }
+      },
+      "images": [],
+      "contentDigest": "9498b4d6d592d993ce6233df16e7092e437ecd0302652881246060d805aad8a0",
+      "providerAssistantMessageId": "msg_0412ec8560010lpZFqAfF1rS5T"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787800368654-wzcmbcd",
+      "userTurnOrdinal": 2,
+      "state": "accepted",
+      "localMessageId": "msg-1787800368648-ugqc9v8",
+      "timestamp": 1787800368648,
+      "rawDisplayText": "将这些整理到八股文学习/day19下",
+      "canonicalText": "将这些整理到八股文学习/day19下",
+      "images": [],
+      "contentDigest": "d14983d4d6c7c5f05286e65255d72ea6e1f303dba620b1cdffb40fae43f03216",
+      "providerAssistantMessageId": "msg_04135c5ca0016FoDlCplqulZZK"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787800503926-g5cy74p",
+      "userTurnOrdinal": 3,
+      "state": "accepted",
+      "localMessageId": "msg-1787800503920-uxu1kkt",
+      "timestamp": 1787800503920,
+      "rawDisplayText": "新建一份笔记，而不是在记在原有的笔记后面",
+      "canonicalText": "新建一份笔记，而不是在记在原有的笔记后面",
+      "images": [],
+      "contentDigest": "9da36cf433a9543a9d2da83dc26ec91673095c19ecd5ae8b3499ae15cee6d20a",
+      "providerAssistantMessageId": "msg_04137d823001Ygsi4b8KBHCJCr"
+    }
+  ]
+}
