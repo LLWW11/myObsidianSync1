@@ -67,8 +67,7 @@
               "title": "TCP协议详解"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -230,7 +229,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "八股文学习/day19/TCP协议详解.md",
+                "file": "四周学习计划_Todo.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -271,10 +270,10 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "fb1adeb9be6c75ed",
+  "active": "a19720aa9b3bb9af",
   "lastOpenFiles": [
-    "四周学习计划_Todo.md",
     "八股文学习/day19/TCP协议详解.md",
+    "四周学习计划_Todo.md",
     "Socket笔记/TCP-1.md",
     "C++学习/03-命名空间与Lambda.md",
     "C++学习/11-函数模板.md",

@@ -1,0 +1,28 @@
+{
+  "id": "conv-1787839147924-zhegghcyh",
+  "providerId": "codex",
+  "title": "讲解一下这些",
+  "titleGenerationStatus": "failed",
+  "createdAt": 1787839147928,
+  "lastActivityAt": 1787839241393,
+  "sessionId": "01a04384-7aa2-70f0-9f53-bc43fe4f0ca9",
+  "selectedModel": "gpt-5.6-luna",
+  "providerState": {
+    "threadId": "01a04384-7aa2-70f0-9f53-bc43fe4f0ca9",
+    "nativeConversationContextEstablished": true,
+    "sessionFilePath": "C:\\Users\\lw\\.codex\\sessions\\2026\\08\\27\\rollout-2026-08-27T21-59-10-01a04384-7aa2-70f0-9f53-bc43fe4f0ca9.jsonl",
+    "transcriptRootPath": "C:\\Users\\lw\\.codex\\sessions",
+    "workspaceDependencyToolVersion": 1
+  },
+  "currentNote": "四周学习计划_Todo.md",
+  "usage": {
+    "inputTokens": 43508,
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 42752,
+    "contextWindow": 258400,
+    "contextWindowIsAuthoritative": true,
+    "contextTokens": 43508,
+    "percentage": 17,
+    "model": "gpt-5.6-luna"
+  }
+}

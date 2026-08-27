@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1787839147924-zhegghcyh",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787839147955-wrmu2ph",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1787839147922-bwgsrqp",
+      "timestamp": 1787839147922,
+      "rawDisplayText": "讲解一下这些",
+      "canonicalText": "讲解一下这些",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        },
+        "editorSelection": {
+          "notePath": "四周学习计划_Todo.md",
+          "mode": "selection",
+          "selectedText": "比较 TCP 与 UDP\n掌握服务端 socket、bind、listen、accept 流程\n掌握客户端 socket、connect 流程",
+          "lineCount": 3
+        }
+      },
+      "images": [],
+      "contentDigest": "eb222a1df5b4d8343def1191886dff7fba3c5d353aefb4523dc63c956bfe62a8",
+      "providerUserMessageId": "01a04384-8873-7500-9bac-7a0ac1f7f99b",
+      "providerAssistantMessageId": "msg_066a59096ac723ec016a9042da80e887d0bcf61a5cb4579c3a"
+    }
+  ]
+}

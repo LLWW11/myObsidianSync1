@@ -407,7 +407,7 @@
   "maxWarmAgentProcesses": 5,
   "enableAutoScroll": true,
   "deferMathRenderingDuringStreaming": true,
-  "expandFileEditsByDefault": false,
+  "expandFileEditsByDefault": true,
   "chatViewPlacement": "right-sidebar",
   "enableDualPane": false,
   "dualPaneSide": "right",
