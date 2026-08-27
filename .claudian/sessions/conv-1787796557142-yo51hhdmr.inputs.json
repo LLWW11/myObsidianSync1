@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "conv-1787796557142-yo51hhdmr",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-1787796557189-wfebn93",
+      "userTurnOrdinal": 1,
+      "state": "accepted",
+      "localMessageId": "msg-1787796557138-sktivhs",
+      "timestamp": 1787796557138,
+      "rawDisplayText": "讲解一下这些",
+      "canonicalText": "讲解一下这些",
+      "context": {
+        "currentNote": {
+          "path": "四周学习计划_Todo.md"
+        },
+        "editorSelection": {
+          "notePath": "四周学习计划_Todo.md",
+          "mode": "selection",
+          "selectedText": "复习 OSI 七层与 TCP/IP 分层\n区分 MAC 地址、IP 地址、端口号\n理解 ARP 的作用和基本流程",
+          "lineCount": 3
+        }
+      },
+      "images": [],
+      "contentDigest": "eb222a1df5b4d8343def1191886dff7fba3c5d353aefb4523dc63c956bfe62a8",
+      "providerAssistantMessageId": "msg_040fabd9f001bzhTdmuu3q5amV"
+    }
+  ]
+}

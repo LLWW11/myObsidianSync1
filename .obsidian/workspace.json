@@ -243,7 +243,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 670.9222412109375
+    "width": 673.660888671875
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -260,7 +260,7 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "a19720aa9b3bb9af",
+  "active": "f4b318b75d950f18",
   "lastOpenFiles": [
     "八股文学习/day18/RTOS同步通信与优先级反转.md",
     "四周学习计划_Todo.md",
