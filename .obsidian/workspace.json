@@ -56,33 +56,9 @@
               "icon": "lucide-file",
               "title": "TCP-1"
             }
-          },
-          {
-            "id": "f75efe4c6a0d61b5",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "C++学习/03-命名空间与Lambda.md",
-                "mode": "preview",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "03-命名空间与Lambda"
-            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -244,7 +220,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "C++学习/03-命名空间与Lambda.md",
+                "file": "Socket笔记/TCP-1.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -285,10 +261,10 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "f75efe4c6a0d61b5",
+  "active": "36d2f830a39a5b47",
   "lastOpenFiles": [
-    "C++学习/11-函数模板.md",
     "C++学习/03-命名空间与Lambda.md",
+    "C++学习/11-函数模板.md",
     "八股文学习/day19/TCP协议详解.md",
     "README.md",
     "Socket笔记/TCP-1.md",
