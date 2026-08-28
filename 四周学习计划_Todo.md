@@ -886,9 +886,9 @@
 - [x] 复习 OSI 七层与 TCP/IP 分层
 - [x] 区分 MAC 地址、IP 地址、端口号
 - [x] 理解 ARP 的作用和基本流程
-- [ ] 掌握 TCP 三次握手和四次挥手
-- [ ] 理解 TIME_WAIT 与 CLOSE_WAIT
-- [ ] 掌握序列号、确认号、重传、滑动窗口和拥塞控制的基本作用
+- [x] 掌握 TCP 三次握手和四次挥手
+- [x] 理解 TIME_WAIT 与 CLOSE_WAIT
+- [x] 掌握序列号、确认号、重传、滑动窗口和拥塞控制的基本作用
 - [ ] 画出 TCP 建连和断连状态变化
 
 ### 今日必须产出
@@ -929,10 +929,10 @@
 
 ### Todo List
 
-- [ ] 比较 TCP 与 UDP
-- [ ] 掌握服务端 socket、bind、listen、accept 流程
-- [ ] 掌握客户端 socket、connect 流程
-- [ ] 理解阻塞与非阻塞 I/O
+- [x] 比较 TCP 与 UDP
+- [x] 掌握服务端 socket、bind、listen、accept 流程
+- [x] 掌握客户端 socket、connect 流程
+- [x] 理解阻塞与非阻塞 I/O
 - [ ] 比较 select、poll、epoll
 - [ ] 复习 HTTP 请求、响应、状态码和长连接
 - [ ] 结合开发板网络项目说明一次数据收发流程

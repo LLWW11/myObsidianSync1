@@ -1,7 +1,7 @@
 {
   "userName": "",
   "permissionMode": "yolo",
-  "model": "opencode:opencode/hy3-free",
+  "model": "opencode:nvidia/deepseek-ai/deepseek-v4-flash-0731",
   "thinkingBudget": "high",
   "effortLevel": "high",
   "serviceTier": "default",
@@ -322,6 +322,102 @@
       },
       "selectedMode": "claudian-yolo",
       "thinkingOptionsByModel": {
+        "nvidia/deepseek-ai/deepseek-v4-flash-0731": [
+          {
+            "label": "None",
+            "value": "none"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Max",
+            "value": "max"
+          }
+        ],
+        "nvidia/deepseek-ai/deepseek-v4-pro-0813": [
+          {
+            "label": "None",
+            "value": "none"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Max",
+            "value": "max"
+          }
+        ],
+        "nvidia/openai/gpt-oss-20b": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          }
+        ],
+        "nvidia/openai/gpt-oss-120b": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          }
+        ],
+        "nvidia/moonshotai/kimi-k3": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Max",
+            "value": "max"
+          }
+        ],
+        "nvidia/stepfun-ai/step-3.7-flash": [
+          {
+            "label": "Minimal",
+            "value": "minimal"
+          },
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "Medium",
+            "value": "medium"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Max",
+            "value": "max"
+          },
+          {
+            "label": "Xhigh",
+            "value": "xhigh"
+          }
+        ],
         "opencode/hy3-free": [
           {
             "label": "Low",
@@ -357,29 +453,18 @@
             "label": "Xhigh",
             "value": "xhigh"
           }
-        ],
-        "opencode/x-preview-f-free": [
-          {
-            "label": "Low",
-            "value": "low"
-          },
-          {
-            "label": "High",
-            "value": "high"
-          },
-          {
-            "label": "Max",
-            "value": "max"
-          }
         ]
       },
       "visibleModels": [
+        "nvidia/deepseek-ai/deepseek-v4-flash-0731",
+        "nvidia/deepseek-ai/deepseek-v4-pro-0813",
+        "nvidia/openai/gpt-oss-20b",
+        "nvidia/openai/gpt-oss-120b",
+        "nvidia/moonshotai/kimi-k3",
+        "nvidia/stepfun-ai/step-3.7-flash",
         "opencode/hy3-free",
         "opencode/mimo-v2.5-free",
-        "opencode/muse-spark-1.2-contributor-free",
-        "opencode/x-preview-f-free",
-        "opencode/nemotron-3.5-lightning-free",
-        "opencode/nemotron-3-ultra-free"
+        "opencode/muse-spark-1.2-contributor-free"
       ]
     },
     "pi": {
@@ -398,7 +483,7 @@
   "settingsProvider": "opencode",
   "savedProviderModel": {
     "claude": "haiku",
-    "opencode": "opencode:opencode/hy3-free",
+    "opencode": "opencode:nvidia/deepseek-ai/deepseek-v4-flash-0731",
     "codex": "gpt-5.6-luna"
   },
   "savedProviderEffort": {
