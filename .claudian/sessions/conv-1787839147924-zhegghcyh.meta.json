@@ -6,7 +6,7 @@
   "createdAt": 1787839147928,
   "lastActivityAt": 1787877214435,
   "sessionId": "01a04384-7aa2-70f0-9f53-bc43fe4f0ca9",
-  "selectedModel": "gpt-5.6-luna",
+  "selectedModel": "gpt-5.4-mini",
   "providerState": {
     "threadId": "01a04384-7aa2-70f0-9f53-bc43fe4f0ca9",
     "nativeConversationContextEstablished": true,

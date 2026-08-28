@@ -389,7 +389,7 @@
   "savedProviderEffort": {
     "claude": "high",
     "opencode": "high",
-    "codex": "medium"
+    "codex": "low"
   },
   "savedProviderServiceTier": {
     "codex": "default"
