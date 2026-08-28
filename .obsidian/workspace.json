@@ -34,30 +34,6 @@
             }
           },
           {
-            "id": "fb1adeb9be6c75ed",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "八股文学习/day19/TCP协议详解.md",
-                "mode": "preview",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "TCP协议详解"
-            }
-          },
-          {
             "id": "d00c3c85a6603e39",
             "type": "leaf",
             "state": {
@@ -82,7 +58,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -150,7 +126,8 @@
               "title": "Source Control"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -285,11 +262,11 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "d00c3c85a6603e39",
+  "active": "642543070ed43dc3",
   "lastOpenFiles": [
-    "四周学习计划_Todo.md",
     "八股文学习/day19/TCP协议详解.md",
     "八股文学习/day20/TCP、UDP与Socket编程.md",
+    "四周学习计划_Todo.md",
     "figure/TCP.png",
     "TCP.png",
     "Pasted image 20260828141730.png",
