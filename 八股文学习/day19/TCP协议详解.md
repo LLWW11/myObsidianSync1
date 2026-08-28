@@ -277,13 +277,13 @@ rwnd：接收窗口（Receiver Window）
 ```
            ┌─────────────────┐
            │    慢启动        │
-           │  (cwnd < ssthresh)│
+           │(cwnd < ssthresh)│
            └────────┬────────┘
                     │ cwnd >= ssthresh
                     ▼
-           ┌─────────────────┐
-           │    拥塞避免      │
-           │ (cwnd >= ssthresh)│
+           ┌──────────────────┐
+           │    拥塞避免       │
+           │(cwnd >= ssthresh)│
            └────────┬────────┘
                     │ 超时
                     ▼
@@ -313,3 +313,5 @@ rwnd：接收窗口（Receiver Window）
 代码流程可以查看[[TCP、UDP与Socket编程]]
 
 ![[TCP.png]]
+
+![[UDP.jpg]]
