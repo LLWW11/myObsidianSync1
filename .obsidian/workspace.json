@@ -34,12 +34,12 @@
             }
           },
           {
-            "id": "673cbab2abe9af2d",
+            "id": "fb1adeb9be6c75ed",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "八股文学习/day20/TCP、UDP与Socket编程.md",
+                "file": "八股文学习/day19/TCP协议详解.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": true,
@@ -54,7 +54,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "TCP、UDP与Socket编程"
+              "title": "TCP协议详解"
             }
           }
         ],
@@ -122,15 +122,15 @@
             "state": {
               "type": "git-view",
               "state": {},
-              "icon": "lucide-ghost",
-              "title": "git-view"
+              "icon": "git-pull-request",
+              "title": "Source Control"
             }
           }
         ]
       }
     ],
     "direction": "horizontal",
-    "width": 289.5
+    "width": 280.6673164367676
   },
   "right": {
     "id": "5397f001ab78723b",
@@ -248,6 +248,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "obsidian-git:Open Git source control": false,
       "random-note:开始漫游笔记": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
@@ -257,21 +258,13 @@
       "command-palette:打开命令面板": false,
       "bases:新建数据库": false,
       "workspaces:管理工作区布局": false,
-      "realclaudian:Open Claudian": false,
-      "obsidian-git:Open Git source control": false
+      "realclaudian:Open Claudian": false
     }
   },
   "active": "9a4a5fb919fcc079",
   "lastOpenFiles": [
-    "八股文学习/day25",
-    "八股文学习/day24",
-    "八股文学习/day23",
-    "八股文学习/day22",
-    "八股文学习/day21",
-    "八股文学习/day19/TCP协议详解.md",
-    "C++学习/01-输入输出流与缓冲区.md",
     "八股文学习/day20/TCP、UDP与Socket编程.md",
-    "新建 文本文档.txt",
+    "八股文学习/day19/TCP协议详解.md",
     "四周学习计划_Todo.md",
     "Socket笔记/TCP-1.md",
     "C++学习/03-命名空间与Lambda.md",
@@ -298,10 +291,17 @@
     "八股文学习/day18/优先级反转、继承与天花板.md",
     "八股文学习/day15/ADC.md",
     "figure/SPI.png",
+    "八股文学习/day15/SPI.md",
     "八股文学习/day21",
     "八股文学习/day20",
+    "八股文学习/day19",
+    "八股文学习/day18",
+    "八股文学习/day15/对比.md",
+    "figure",
+    "新建文件夹",
     "SPI.png",
     "Pasted image 20260824134636.png",
+    "day14",
     "未命名.canvas"
   ]
 }
