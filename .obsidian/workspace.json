@@ -34,7 +34,7 @@
             }
           },
           {
-            "id": "673cbab2abe9af2d",
+            "id": "48465c971d43f97d",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -122,15 +122,15 @@
             "state": {
               "type": "git-view",
               "state": {},
-              "icon": "lucide-ghost",
-              "title": "git-view"
+              "icon": "git-pull-request",
+              "title": "Source Control"
             }
           }
         ]
       }
     ],
     "direction": "horizontal",
-    "width": 289.5
+    "width": 308.8333435058594
   },
   "right": {
     "id": "5397f001ab78723b",
@@ -244,7 +244,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 666.35791015625
+    "width": 615.833251953125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -263,6 +263,10 @@
   },
   "active": "9a4a5fb919fcc079",
   "lastOpenFiles": [
+    "八股文学习/day18/RTOS同步通信与优先级反转.md",
+    "四周学习计划_Todo.md",
+    "八股文学习/day15/对比.md",
+    "八股文学习/day20/TCP、UDP与Socket编程.md",
     "八股文学习/day25",
     "八股文学习/day24",
     "八股文学习/day23",
@@ -270,9 +274,7 @@
     "八股文学习/day21",
     "八股文学习/day19/TCP协议详解.md",
     "C++学习/01-输入输出流与缓冲区.md",
-    "八股文学习/day20/TCP、UDP与Socket编程.md",
     "新建 文本文档.txt",
-    "四周学习计划_Todo.md",
     "Socket笔记/TCP-1.md",
     "C++学习/03-命名空间与Lambda.md",
     "C++学习/11-函数模板.md",
@@ -283,7 +285,6 @@
     "Socket笔记/single_conn_client.c",
     "Socket笔记",
     "八股文学习/day19/网络编程基础.md",
-    "八股文学习/day18/RTOS同步通信与优先级反转.md",
     "八股文学习/day16/操作系统基础.md",
     "八股文学习/字符设备驱动编写流程.md",
     "八股文学习/day1-day7综合测试.md",
@@ -299,7 +300,6 @@
     "八股文学习/day15/ADC.md",
     "figure/SPI.png",
     "八股文学习/day21",
-    "八股文学习/day20",
     "SPI.png",
     "Pasted image 20260824134636.png",
     "未命名.canvas"
