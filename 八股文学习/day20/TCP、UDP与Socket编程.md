@@ -1,3 +1,5 @@
+
+---
 ## TCP vs UDP
 
 | 对比项 | TCP | UDP |
@@ -21,6 +23,7 @@
 - **`listen()`**：**开启监听模式**。将主动套接字转为被动套接字，并告诉内核该 socket 接受连接的等待队列大小（backlog）。
 - **`accept()`**：**阻塞等待并摘取连接**。从已完成三次握手的连接队列中取出第一个连接，并为之**创建一个新的已连接套接字**。
 
+
 ```c
 struct sockaddr_in {
     sa_family_t  sin_family;  // AF_INET
@@ -40,6 +43,11 @@ inet_pton(AF_INET, ip_str, &addr.sin_addr);  // 字符串IP→二进制
 ## TCP 服务端流程
 
 `socket → bind → listen → accept → recv/send → close`
+### socket / bind / listen / accept 作用分别是什么？
+- **`socket()`**：**创建套接字**。向内核申请一个文件描述符，指定协议族（IPv4/IPv6）和传输类型
+- **`bind()`**：**绑定地址和端口**。将套接字与本地 IP + 端口号绑定，只有绑定了端口，客户端才知道该访问哪里。
+- **`listen()`**：**开启监听模式**。将主动套接字转为被动套接字，并告诉内核该 socket 接受连接的等待队列大小（backlog）。
+- **`accept()`**：**阻塞等待并摘取连接**。从已完成三次握手的连接队列中取出第一个连接，并为之**创建一个新的已连接套接字**。
 
 ```c
 // 1. 创建
