@@ -1,4 +1,6 @@
-/.claudian
-/.Codex
+# 本地工具与 Obsidian 配置，不同步
+/.claudian/
+/.Codex/
+/.obsidian/
 /*.code-workspace
-.obsidian/workspace.json
+/conflict-files-obsidian-git.md
