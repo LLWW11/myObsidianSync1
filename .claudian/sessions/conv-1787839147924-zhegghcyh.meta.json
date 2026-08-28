@@ -4,7 +4,7 @@
   "title": "讲解一下这些",
   "titleGenerationStatus": "failed",
   "createdAt": 1787839147928,
-  "lastActivityAt": 1787839241393,
+  "lastActivityAt": 1787877214435,
   "sessionId": "01a04384-7aa2-70f0-9f53-bc43fe4f0ca9",
   "selectedModel": "gpt-5.6-luna",
   "providerState": {
@@ -16,13 +16,13 @@
   },
   "currentNote": "四周学习计划_Todo.md",
   "usage": {
-    "inputTokens": 43508,
+    "inputTokens": 63679,
     "cacheCreationInputTokens": 0,
-    "cacheReadInputTokens": 42752,
+    "cacheReadInputTokens": 60160,
     "contextWindow": 258400,
     "contextWindowIsAuthoritative": true,
-    "contextTokens": 43508,
-    "percentage": 17,
+    "contextTokens": 63679,
+    "percentage": 25,
     "model": "gpt-5.6-luna"
   }
 }

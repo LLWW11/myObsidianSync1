@@ -34,16 +34,6 @@
             }
           },
           {
-            "id": "5aaa294d83a4b16e",
-            "type": "leaf",
-            "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "关系图谱"
-            }
-          },
-          {
             "id": "fb1adeb9be6c75ed",
             "type": "leaf",
             "state": {
@@ -67,7 +57,8 @@
               "title": "TCP协议详解"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -229,7 +220,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "四周学习计划_Todo.md",
+                "file": "八股文学习/day19/TCP协议详解.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -270,8 +261,9 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "a19720aa9b3bb9af",
+  "active": "fb1adeb9be6c75ed",
   "lastOpenFiles": [
+    "八股文学习/day20/TCP、UDP与Socket编程.md",
     "八股文学习/day19/TCP协议详解.md",
     "四周学习计划_Todo.md",
     "Socket笔记/TCP-1.md",
@@ -305,7 +297,6 @@
     "八股文学习/day19",
     "八股文学习/day18",
     "八股文学习/day15/对比.md",
-    "八股文学习/day13/大小端.md",
     "figure",
     "新建文件夹",
     "SPI.png",
