@@ -8,7 +8,7 @@
         "*": "deny",
         "external_directory": "deny"
       },
-      "prompt": "{file:E:\\8月份计划\\秋招\\.claudian\\opencode\\metadata\\system.md}"
+      "prompt": "{file:D:\\Study\\myObsidianSync1\\.claudian\\opencode\\metadata\\system.md}"
     }
   },
   "default_agent": "claudian-execution-passive"

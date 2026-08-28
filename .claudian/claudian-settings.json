@@ -1,13 +1,13 @@
 {
   "userName": "",
   "permissionMode": "yolo",
-  "model": "opencode:opencode/mimo-v2.5-free",
+  "model": "opencode:opencode/hy3-free",
   "thinkingBudget": "high",
   "effortLevel": "high",
   "serviceTier": "default",
   "enableAutoTitleGeneration": true,
   "titleGenerationLocale": "zh-CN",
-  "titleGenerationModel": "opencode:opencode/mimo-v2.5-free",
+  "titleGenerationModel": "",
   "excludedTags": [],
   "mediaFolder": "",
   "systemPrompt": "",
@@ -40,7 +40,7 @@
       "environmentHash": ""
     },
     "codex": {
-      "enabled": true,
+      "enabled": false,
       "safeMode": "workspace-write",
       "cliPath": "",
       "cliPathsByHost": {},
@@ -357,14 +357,29 @@
             "label": "Xhigh",
             "value": "xhigh"
           }
+        ],
+        "opencode/x-preview-f-free": [
+          {
+            "label": "Low",
+            "value": "low"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Max",
+            "value": "max"
+          }
         ]
       },
       "visibleModels": [
-        "opencode/mimo-v2.5-free",
         "opencode/hy3-free",
+        "opencode/mimo-v2.5-free",
         "opencode/muse-spark-1.2-contributor-free",
-        "opencode/nemotron-3-ultra-free",
-        "opencode/big-pickle"
+        "opencode/x-preview-f-free",
+        "opencode/nemotron-3.5-lightning-free",
+        "opencode/nemotron-3-ultra-free"
       ]
     },
     "pi": {
@@ -383,7 +398,7 @@
   "settingsProvider": "opencode",
   "savedProviderModel": {
     "claude": "haiku",
-    "opencode": "opencode:opencode/mimo-v2.5-free",
+    "opencode": "opencode:opencode/hy3-free",
     "codex": "gpt-5.6-luna"
   },
   "savedProviderEffort": {
@@ -394,9 +409,7 @@
   "savedProviderServiceTier": {
     "codex": "default"
   },
-  "savedProviderThinkingBudget": {
-    "opencode": "high"
-  },
+  "savedProviderThinkingBudget": {},
   "savedProviderPermissionMode": {
     "claude": "yolo",
     "opencode": "yolo",
