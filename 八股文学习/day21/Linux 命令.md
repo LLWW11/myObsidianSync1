@@ -48,7 +48,7 @@ Linux 应用/驱动开发基本功，面试常要求"口述常用命令"。
 - `chmod u+x file`、`chmod o-w file` 符号法
 - `chown user:group file` 改属主属组
 - `sudo` 提权；`su -` 切换用户环境
-- 特殊位：`setuid`(4)、`setgid`(2)、`sticky`(1)（面试可能追问）
+- 特殊位：`setuid`(4)、`setgid`(2)、`sticky`(1)
 
 ---
 
