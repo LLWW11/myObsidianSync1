@@ -44,38 +44,47 @@ IO 多路复用：内核负责等待，线程只处理就绪的 FD，适合高�
 - 时间复杂度：`O(n)`。
 - 优点是简单、跨平台；缺点是扩展性差。
 
-**代码示例：**
+**代码示例：**（同时监听键盘输入和socket）
 
 ```c
-int listen_fd = socket(AF_INET, SOCK_STREAM, 0);
-bind(listen_fd, ...);
-listen(listen_fd, SOMAXCONN);
+#include <stdio.h>
+#include <sys/select.h>
+#include <unistd.h>
+#include <sys/socket.h>
 
-fd_set read_fds;
-int max_fd = listen_fd;
+int main() {
+    int sock = socket(...);  // 假设已创建并连接
+    fd_set readfds;
+    int max_fd = (sock > STDIN_FILENO) ? sock : STDIN_FILENO;
 
-while (1) {
-    FD_ZERO(&read_fds);              // 清空位图
-    FD_SET(listen_fd, &read_fds);     // 添加监听 FD
-    FD_SET(client_fd, &read_fds);     // 添加客户端 FD
+    while (1) {
+        FD_ZERO(&readfds);         //清空位图
+        FD_SET(STDIN_FILENO, &readfds);
+        FD_SET(sock, &readfds);    //添加到可读事件集合
 
-    // 等待事件，最多等待 1 秒
-    int ret = select(max_fd + 1, &read_fds, NULL, NULL, NULL);
+        struct timeval tv = {5, 0}; // 5 秒超时
+        //这个不是 fd 数量而是 fd 本身，因此是0~max_fd,总共(max_fd + 1)个
+        int ret = select(max_fd + 1, &readfds, NULL, NULL, &tv);
+        if (ret == -1) {
+            perror("select");
+            break;
+        } else if (ret == 0) {
+            printf("超时，无事件\n");
+            continue;
+        }
 
-    // 检查监听 FD 是否可读（新连接）
-    if (FD_ISSET(listen_fd, &read_fds)) {
-        int client_fd = accept(listen_fd, ...);
-        max_fd = max(max_fd, client_fd);
-    }
-
-    // 检查客户端 FD 是否可读（有数据）
-    if (client_fd > 0 && FD_ISSET(client_fd, &read_fds)) {
-        char buffer[1024];
-        int bytes = recv(client_fd, buffer, sizeof(buffer), 0);
-        if (bytes <= 0) {
-            close(client_fd);  // 对端关闭
+        if (FD_ISSET(STDIN_FILENO, &readfds)) {
+            // 处理标准输入
+            char buf[256];
+            read(STDIN_FILENO, buf, sizeof(buf));
+        }
+        if (FD_ISSET(sock, &readfds)) {
+            // 处理 socket 数据
+            char buf[1024];
+            recv(sock, buf, sizeof(buf), 0);
         }
     }
+    return 0;
 }
 ```
 
