@@ -56,7 +56,6 @@ epoll_wait(epfd, events, maxevents, timeout);
 GET /index.html HTTP/1.1
 Host: example.com
 Connection: keep-alive
-
 ```
 
 组成：请求行、请求头、空行、请求体（可选）。常见方法：`GET` 获取、`POST` 提交、`PUT` 整体更新、`DELETE` 删除、`PATCH` 部分更新。
