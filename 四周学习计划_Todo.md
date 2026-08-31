@@ -1021,9 +1021,9 @@
 
 ### Todo List
 
-- [ ] 掌握 fork 返回值及父子进程关系
+- [x] 掌握 fork 返回值及父子进程关系
 - [ ] 理解写时复制
-- [ ] 掌握 exec 函数族的作用
+- [x] 掌握 exec 函数族的作用
 - [ ] 理解 wait 和 waitpid
 - [ ] 区分僵尸进程与孤儿进程
 - [ ] 掌握 signal、sigaction、kill 和 alarm 的基本用途

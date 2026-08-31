@@ -49,14 +49,14 @@ int main() {
     pid_t pid = fork();
 
     if (pid < 0) {
-        // 1. 创建失败：返回 -1，并设置 errno (如 EAGAIN 进程超限，ENOMEM 内存不足)
+        // 创建失败：返回 -1，并设置 errno (如 EAGAIN 进程超限，ENOMEM 内存不足)
         perror("fork failed");
         return -1;
     } else if (pid == 0) {
-        // 2. 子进程中：返回 0
+        // 子进程返回 0
         printf("I am child process, PID = %d, Parent PID = %d\n", getpid(), getppid());
     } else {
-        // 3. 父进程中：返回新创建子进程的 PID (> 0)
+        // 父进程返回新创建子进程的 PID 
         printf("I am parent process, PID = %d, Created child PID = %d\n", getpid(), pid);
     }
     return 0;
@@ -128,14 +128,11 @@ graph TD
 
 ## 四、exec 函数族的作用与机制
 
-### 1. exec 函数族的核心作用
+### exec 函数族的核心作用
 * **进程映像替换（Re-image）**：用磁盘上的新可执行程序，**彻底替换**当前进程的代码段、数据段、BSS 段、堆和栈，使进程转去执行新程序的逻辑。
 * **从头执行**：CPU 从新程序的入口地址（`_start` -> `main`）开始重新执行。
 * **“有去无回”**：`exec` 函数如果执行成功，**永远不会返回**；只有在执行失败（如路径错误、权限不足）时才会返回 `-1`。
-
-### 2. exec 执行后 PID 是否改变？
-> **结论：PID 绝对不改变！PPID 也不会改变。**
-
+* exec后PID 、PPID 不会改变。
 #### 深度原因与设计哲学：
 1. **原地替换而非新建**：`exec` 没有创建新进程，只是在原本的进程外壳（`task_struct`）中更换了运行的程序代码与用户态数据。
 2. **管理链条不断裂**：父进程在 `fork` 时记录了子进程的 PID，若 `exec` 导致 PID 改变，父进程将无法通过 `waitpid(pid)` 追踪和回收子进程。
