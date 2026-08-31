@@ -44,47 +44,53 @@ IO 多路复用：内核负责等待，线程只处理就绪的 FD，适合高�
 - 时间复杂度：`O(n)`。
 - 优点是简单、跨平台；缺点是扩展性差。
 
-**代码示例：**（同时监听键盘输入和socket）
+**代码示例：**
 
 ```c
-#include <stdio.h>
-#include <sys/select.h>
-#include <unistd.h>
-#include <sys/socket.h>
+int listenfd;
+int clientfd;
 
-int main() {
-    int sock = socket(...);  // 假设已创建并连接
-    fd_set readfds;
-    int max_fd = (sock > STDIN_FILENO) ? sock : STDIN_FILENO;
+fd_set master;
+fd_set readfds;
 
-    while (1) {
-        FD_ZERO(&readfds);         //清空位图
-        FD_SET(STDIN_FILENO, &readfds);
-        FD_SET(sock, &readfds);    //添加到可读事件集合
+FD_ZERO(&master);
+FD_SET(listenfd, &master);
 
-        struct timeval tv = {5, 0}; // 5 秒超时
-        //这个不是 fd 数量而是 fd 本身，因此是0~max_fd,总共(max_fd + 1)个
-        int ret = select(max_fd + 1, &readfds, NULL, NULL, &tv);
-        if (ret == -1) {
-            perror("select");
-            break;
-        } else if (ret == 0) {
-            printf("超时，无事件\n");
+int maxfd = listenfd;
+while (1)
+{
+    readfds = master;
+    int ret = select(maxfd + 1,
+                     &readfds,
+                     NULL,
+                     NULL,
+                     NULL);
+    for (int fd = 0; fd <= maxfd; fd++)
+    {
+        if (!FD_ISSET(fd, &readfds))
             continue;
+        if (fd == listenfd)
+        {   // 监听fd，每来一个就将其加入到
+            clientfd = accept(listenfd, NULL, NULL);
+            FD_SET(clientfd, &master);
+            if (clientfd > maxfd)
+                maxfd = clientfd;
         }
-
-        if (FD_ISSET(STDIN_FILENO, &readfds)) {
-            // 处理标准输入
-            char buf[256];
-            read(STDIN_FILENO, buf, sizeof(buf));
-        }
-        if (FD_ISSET(sock, &readfds)) {
-            // 处理 socket 数据
+        else
+        {
             char buf[1024];
-            recv(sock, buf, sizeof(buf), 0);
+            int n = read(fd, buf, sizeof(buf));
+            if (n <= 0)
+            {
+                close(fd);
+                FD_CLR(fd, &master);
+            }
+            else
+            {
+                // 处理数据
+            }
         }
     }
-    return 0;
 }
 ```
 
@@ -111,19 +117,158 @@ int main() {
 
 ### poll
 
-- 使用 `pollfd` 数组保存 FD 和事件：
+#### 基本原理
+
+`poll` 与 `select` 类似，也是 Linux/Unix 下的多路复用机制，但它解决了 `select` 的主要限制。
+
+**核心思想：**
+- 使用 `pollfd` 结构数组代替 `fd_set` 位图
+- 不限制 FD 数量（仅受系统资源限制）
+- 每次调用仍需传入所有感兴趣的 FD
+
+#### 数据结构
 
 ```c
 struct pollfd {
-    int   fd;
-    short events;
-    short revents;
+    int   fd;      // 文件描述符
+    short events;  // 关注的事件类型（输入参数）
+    short revents; // 实际发生的事件（输出参数）
 };
 ```
 
-- 没有 select 的固定大小位图限制。
-- 但每次仍需复制整个数组到内核，并遍历全部 FD。
-- 时间复杂度：`O(n)`。
+**常用事件宏：**
+
+| 事件 | 常量 | 说明 |
+|------|------|------|
+| 可读 | `POLLIN` | 缓冲区有数据可读 |
+| 可写 | `POLLOUT` | 缓冲区可写入 |
+| 错误 | `POLLERR` | 发生错误 |
+| 关闭 | `POLLHUP` | 对端挂断 |
+| 就绪 | `POLLIN \| POLLRDNORM` | 正常数据就绪 |
+
+#### 系统调用流程
+
+```
+用户态                                      内核态
+1. 创建 pollfd 数组
+   ├─ 设置 fd（要监视的 FD）
+   └─ 设置 events（感兴趣的事件）
+
+2. 调用 poll()，传入数组
+
+3. 内核复制 pollfd 数组
+
+4. 内核阻塞等待事件发生
+
+5. 某个 FD 就绪，内核修改 revents
+
+6. 返回就绪的 FD 数量，用户态检查 revents
+```
+
+#### 代码示例
+
+```c
+int listenfd = socket(AF_INET, SOCK_STREAM, 0);
+bind(listenfd, ...);
+listen(listenfd, 10);
+
+// 创建 pollfd 数组
+struct pollfd fds[MAX_EVENTS];
+int num_fds = 0;
+
+// 添加监听 FD
+fds[num_fds].fd = listenfd;
+fds[num_fds].events = POLLIN;
+num_fds++;
+
+while (1) {
+    
+    int ret = poll(fds, num_fds, -1);// 调用 poll，timeout 为 -1 表示阻塞
+
+    for (int i = 0; i < num_fds; i++) {
+        if (fds[i].revents & POLLIN) {
+            if (fds[i].fd == listenfd) {
+                int clientfd = accept(listenfd, NULL, NULL);// 接受新连接
+                fds[num_fds].fd = clientfd;
+                fds[num_fds].events = POLLIN;
+                num_fds++;
+            } else {
+                char buf[1024];// 读取数据
+                int n = recv(fds[i].fd, buf, sizeof(buf), 0);
+
+                if (n <= 0) {
+                    close(fds[i].fd); // 客户端关闭
+                    fds[i] = fds[num_fds - 1];
+                    num_fds--; // 将最后一个 FD 移到当前位置，并减少数量
+                }
+                // 处理数据...
+            }
+        }
+    }
+}
+```
+
+#### poll vs select 对比
+
+| 特性 | select | poll |
+|------|--------|------|
+| FD 结构 | `fd_set` 位图（固定大小） | `pollfd` 数组（动态大小） |
+| FD 数量限制 | 1024（可调整） | 受系统资源限制 |
+| 每轮开销 | 复制整个位图 | 复制整个数组 |
+| 检查方式 | `FD_ISSET()` | 直接检查 `revents` |
+| 时间复杂度 | O(n) | O(n) |
+
+#### 优缺点
+
+**优点：**
+- ✅ 不限制 FD 数量（解决了 select 的主要瓶颈）
+- ✅ API 灵活，可以同时监视多种事件
+- ✅ 跨平台兼容性好
+
+**缺点：**
+- ❌ 每次调用仍需传入所有 FD（复制开销大）
+- ❌ 仍需遍历全部 FD 来判断就绪状态（O(n)）
+- ❌ 监视大量 FD 时性能不佳
+
+#### 适用场景
+
+```
+适用：中小规模连接（几千到几万）
+不适合：超大连接数（几十万以上）
+```
+
+**实际应用：**
+- 网络服务器连接数适中
+- 需要同时监视多种 I/O 事件
+- 想要比 select 灵活但不需要 epoll
+
+#### 性能优化建议
+
+```c
+// 1. 复用 pollfd 数组，避免重复分配
+static struct pollfd fds[MAX_CONNECTIONS];
+
+// 2. 使用非阻塞 I/O
+int flags = fcntl(fd, F_GETFL, 0);
+fcntl(fd, F_SETFL, flags | O_NONBLOCK);
+
+// 3. 只关注真正需要的事件，避免不必要的检查
+fds[i].events = POLLIN; // 只监听可读事件
+```
+
+---
+
+#### 总结
+
+**poll 的本质**：用数组代替位图，解决了 FD 数量限制，但保留了 `select` 的性能瓶颈。
+
+**核心区别**：
+- `select`：固定大小位图，FD 数量受限
+- `poll`：动态数组，FD 数量无限制
+- `epoll`：内核维护，仅返回就绪 FD（最优方案）
+
+**面试回答模板**：
+> poll 使用 `pollfd` 结构数组监视多个 FD，没有 FD 数量限制，但每次仍需复制和遍历全部 FD，时间复杂度 O(n)，适合中小规模高并发场景。
 
 ### epoll
 
