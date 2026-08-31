@@ -8,17 +8,24 @@
 
 ```mermaid
 graph LR
-    subgraph 僵尸进程 (Zombie)
-        A1[子进程先 exit 退出] --> B1[父进程未调用 wait/waitpid]
-        B1 --> C1[子进程 PCB 残留, 状态为 Z]
-        C1 --> D1[危害: 占用 PID 资源, 可能导致系统无法建新进程]
+    subgraph Z1["僵尸进程 Zombie"]
+        direction TB
+        A1["子进程先 exit 退出"] --> B1["父进程未调用 wait/waitpid"]
+        B1 --> C1["子进程 PCB 残留，状态为 Z"]
+        C1 --> D1["危害：占用 PID 资源，可能导致系统无法建新进程"]
     end
 
-    subgraph 孤儿进程 (Orphan)
-        A2[父进程先退出/异常死亡] --> B2[子进程仍在继续运行]
-        B2 --> C2[1号进程 init/systemd 立即领养]
-        C2 --> D2[结果: 无危害, 退出时由 1号进程自动 wait 回收]
+    subgraph Z2["孤儿进程 Orphan"]
+        direction TB
+        A2["父进程先退出/异常死亡"] --> B2["子进程仍在继续运行"]
+        B2 --> C2["1号进程 init/systemd 立即领养"]
+        C2 --> D2["结果：无危害，退出时由 1号进程自动 wait 回收"]
     end
+
+    Z1 ~~~ Z2
+
+
+
 ```
 
 ### 1. 核心对比表
