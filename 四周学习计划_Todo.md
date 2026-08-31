@@ -932,7 +932,7 @@
 - [x] 比较 TCP 与 UDP
 - [x] 掌握服务端 socket、bind、listen、accept 流程
 - [x] 掌握客户端 socket、connect 流程
-- [ ] 理解阻塞与非阻塞 I/O
+- [x] 理解阻塞与非阻塞 I/O
 - [ ] 比较 select、poll、epoll
 - [ ] 复习 HTTP 请求、响应、状态码和长连接
 - [ ] 结合开发板网络项目说明一次数据收发流程
