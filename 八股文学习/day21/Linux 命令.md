@@ -115,7 +115,7 @@ off_t lseek(int fd, off_t offset, int whence);
 1. 返回值必须检查，且 `read/write` 要循环处理（"read 一次能读完所有数据吗？" → 不能）
 2. 系统调用 vs 库函数：`open` 是系统调用，`fopen` 是库函数（`fopen` 内部调 `open`，多一层 buffer）
 3. 普通文件 vs 设备文件：设备文件可能阻塞、可能返回少于请求字节，逻辑要健壮
-4. 文件复制框架（当天"必须产出"）：
+4. 文件复制框架：
 ```c
 char buf[4096];
 ssize_t n;
