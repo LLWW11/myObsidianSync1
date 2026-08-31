@@ -35,12 +35,70 @@ IO 多路复用：内核负责等待，线程只处理就绪的 FD，适合高�
 
 ### select
 
-- 使用 `fd_set` 位图保存 FD。
-- 每次调用都要将 FD 集合传入内核。
-- 返回后需要遍历 FD，使用 `FD_ISSET` 判断是否就绪。
-- 常见存在 `FD_SETSIZE` 限制（通常为 1024）。
+**基本特点：**
+
+- 使用 `fd_set` 位图保存 FD（位集）。
+- 每次调用都要将 FD 集合传入内核，等待完成后返回。
+- 返回后需要遍历 FD，使用 `FD_ISSET(fd, &set)` 判断是否就绪。
+- 常见存在 `FD_SETSIZE` 限制（通常为 1024，部分系统可达 2048）。
 - 时间复杂度：`O(n)`。
 - 优点是简单、跨平台；缺点是扩展性差。
+
+**代码示例：**
+
+```c
+int listen_fd = socket(AF_INET, SOCK_STREAM, 0);
+bind(listen_fd, ...);
+listen(listen_fd, SOMAXCONN);
+
+fd_set read_fds;
+int max_fd = listen_fd;
+
+while (1) {
+    FD_ZERO(&read_fds);              // 清空位图
+    FD_SET(listen_fd, &read_fds);     // 添加监听 FD
+    FD_SET(client_fd, &read_fds);     // 添加客户端 FD
+
+    // 等待事件，最多等待 1 秒
+    int ret = select(max_fd + 1, &read_fds, NULL, NULL, NULL);
+
+    // 检查监听 FD 是否可读（新连接）
+    if (FD_ISSET(listen_fd, &read_fds)) {
+        int client_fd = accept(listen_fd, ...);
+        max_fd = max(max_fd, client_fd);
+    }
+
+    // 检查客户端 FD 是否可读（有数据）
+    if (client_fd > 0 && FD_ISSET(client_fd, &read_fds)) {
+        char buffer[1024];
+        int bytes = recv(client_fd, buffer, sizeof(buffer), 0);
+        if (bytes <= 0) {
+            close(client_fd);  // 对端关闭
+        }
+    }
+}
+```
+
+**系统调用过程：**
+
+1. **用户态**：将 FD 集合复制到内核，设置超时时间。
+2. **内核态**：阻塞等待，直到有 FD 就绪或超时。
+3. **返回**：内核修改 FD 集合（标记就绪 FD），返回就绪 FD 数量。
+4. **用户态**：遍历 FD，使用 `FD_ISSET` 检查哪些就绪。
+
+**FD_SETSIZE 限制和解决方法：**
+
+- **限制原因**：使用整数数组实现，每个 FD 占用一位。
+- **解决方案**：
+  1. 使用 `pselect` + `sigprocmask`，间接绕过。
+  2. 使用多个 `select`，每个处理部分 FD。
+  3. 升级系统或使用其他 API（如 epoll）。
+
+**性能瓶颈：**
+
+1. **每次调用都要复制 FD 集合**：每次 select 都要将整个 FD 集合从用户态复制到内核态，高频率调用时开销大。
+2. **需要遍历全部 FD**：即使只有少量 FD 就绪，也要遍历整个位图。
+3. **FD_SETSIZE 限制**：连接数超过 1024 时无法直接使用。
 
 ### poll
 
