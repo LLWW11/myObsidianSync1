@@ -77,7 +77,7 @@ if (pid == 0) {
 
 ### 2. 有名管道（FIFO / Named Pipe）
 
-* **定义**：在文件系统中拥有一个**实体路径节点（FIFO 特殊文件，`p` 类型）**，可通过 shell 命令 `mkfifo <filename>` 或 C API `mkfifo()` 创建，比如`mkfifo("/tmp/myfifo", 0666);`，然后`ls -l /tmp/myfifo`可以看到一个特殊文件
+* **定义**：在文件系统中拥有一个**实体路径节点（FIFO 特殊文件，`p` 类型）**，可通过 shell 命令 `mkfifo <filename>` 或 C API `mkfifo()` 创建，比如`mkfifo("/tmp/myfifo", 0666);`，然后`ls -l /tmp/myfifo`可以看到这个特殊文件
 * **核心特征与区别**：
   1. **突破亲缘限制**：任何拥有访问权限的进程都可以通过路径 `open()` 打开该管道并进行通信。
   2. **数据依然驻留内核**：文件系统中的实体仅作为**寻址路径与索引节点（inode）**，文件在磁盘上的大小始终为 0，数据不会落盘。
@@ -128,7 +128,17 @@ struct msgbuf {
     char mtext[512];  // 消息正文数据（自定义结构体或字符串）
 };
 ```
-
+例如：
+```c
+struct msgbuf msg;
+msg.mtype = 1;
+strcpy(msg.mtext, "hello");
+msgsnd(msgid, &msg, strlen(msg.mtext) + 1, 0);
+```
+另一个进程只接受 type=1 的类型：
+```c
+msgrcv(msgid, &msg, sizeof(msg.mtext), 1, 0);
+```
 ### 2. 核心特征
 1. **自带消息边界与类型过滤**：
    * 克服了管道“无格式纯流式字节”的缺点。
@@ -188,10 +198,11 @@ graph TB
         VB["共享区虚拟内存 (0x55aa...)"]
     end
 
-    VA -.->|页表映射 Page Table| PM
-    VB -.->|页表映射 Page Table| PM
-    ProcA ==>|直接指针读写 (零拷贝)| PM
-    ProcB ==>|直接指针读写 (零拷贝)| PM
+    VA -.->|"页表映射 Page Table"| PM
+    VB -.->|"页表映射 Page Table"| PM
+    ProcA ==>|"直接指针读写 (零拷贝)"| PM
+    ProcB ==>|"直接指针读写 (零拷贝)"| PM
+
 ```
 
 ### 2. 为什么共享内存是速度最快的 IPC？
@@ -207,6 +218,40 @@ graph TB
 * **管理命令**：
   * 查看共享内存：`ipcs -m`
   * 删除共享内存：`ipcrm -m <shmid>`
+### 4. System V 经典 API
+```c
+int shmid;
+shmid = shmget(key, 4096, IPC_CREAT | 0666);//创建 Shared Memory
+char *ptr;
+ptr = shmat(shmid, NULL, 0);//映射到进程虚拟地址空间
+strcpy(ptr, "hello");       //写入
+```
+另一个进程：
+
+```c
+ptr = shmat(shmid, NULL, 0);
+printf("%s\n", ptr); //读取
+```
+
+### 5.POSIX 共享内存API
+进程 A（创建者）
+
+```c
+int fd = shm_open("/my_shm", O_CREAT | O_RDWR, 0666);// 创建 + 打开
+ftruncate(fd, 4096);// 设置大小（只有创建者需要做）
+void *ptr = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);// ③ 映射
+// 写入数据...
+```
+
+进程 B（使用者）
+
+```c
+int fd = shm_open("/my_shm", O_RDWR, 0);// 仅打开
+// 不需要 ftruncate
+void *ptr = mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0);// 映射（参数必须进程A一致）
+// 读取数据...
+```
+之后二者共享这块内存
 
 ---
 
