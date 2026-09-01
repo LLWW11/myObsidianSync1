@@ -38,18 +38,24 @@ graph TD
 
 ```mermaid
 graph LR
-    subgraph Parent["父进程"]
-        PW["fd[1] 写端"]
-    end
-    subgraph Kernel["内核环形缓冲区 (Pipe Buffer)"]
-        BUF["单向数据流动（FIFO）"]
-    end
-    subgraph Child["子进程"]
-        CR["fd[0] 读端"]
-    end
 
-    PW -->|write()| BUF
-    BUF -->|read()| CR
+subgraph Parent["父进程"]
+    PW["fd[1] 写端
+    write(fd[1], buf, size);"]
+end
+
+subgraph Kernel["Kernel Pipe Buffer"]
+    BUF["单向 FIFO 字节流"]
+end
+
+subgraph Child["子进程"]
+    CR["fd[0] 读端
+    read(fd[0], buf, size);"]
+end
+
+PW -->|"write()"| BUF
+BUF -->|"read()"| CR
+
 ```
 
 ---
