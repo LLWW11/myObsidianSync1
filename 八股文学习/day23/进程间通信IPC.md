@@ -239,7 +239,7 @@ printf("%s\n", ptr); //读取
 ```c
 int fd = shm_open("/my_shm", O_CREAT | O_RDWR, 0666);// 创建 + 打开
 ftruncate(fd, 4096);// 设置大小（只有创建者需要做）
-void *ptr = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);// ③ 映射
+void *ptr = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);// 映射
 // 写入数据...
 ```
 
@@ -255,7 +255,34 @@ void *ptr = mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0);// 映射�
 
 ---
 
-## 五、完整 IPC 机制横向对比与选型指南
+## 五、套接字（Socket）
+本机进程间通信可以用Unix Domain Socket：本机进程通信可以使用：`AF_UNIX`或者：`AF_LOCAL`
+
+结构：
+
+```
+Process A
+
+socket()
+connect()
+	↓
+Unix Domain Socket
+	↑
+accept()
+socket()
+
+Process B
+```
+
+例如：`socket(AF_UNIX, SOCK_STREAM, 0);`而普通 TCP：`socket(AF_INET, SOCK_STREAM, 0);`，最大的区别：
+```
+AF_INET → IP 网络（需要TCP/IP协议栈）
+AF_UNIX → 本机 IPC（无需TCP/IP协议栈）
+```
+
+---
+
+## 六、完整 IPC 机制横向对比与选型指南
 
 | IPC 方式 | 通信形式 | 数据载体 | 拷贝次数 | 生命周期 | 同步/互斥 | 适用场景 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
