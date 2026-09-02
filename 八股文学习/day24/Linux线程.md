@@ -207,29 +207,115 @@ int pthread_cond_broadcast(pthread_cond_t *cond); // 唤醒所有等待线程
 
 #### Q1：为什么 `pthread_cond_wait` 必须传入一个已经持有的互斥锁？
 > [!IMPORTANT]
-> **核心原因：保证“判断条件”与“进入等待队列休眠”操作的原子性，避免丢失唤醒（Lost Wakeup）。**
-> 
-> `pthread_cond_wait` 内部由内核原子地完成两步操作：
-> 1. **释放传入的互斥锁 `mutex`**（允许生产者获取锁并修改共享数据）；
-> 2. **将当前线程挂起到条件变量的等待队列中**。
-> 
-> **若非原子操作后果**：
-> 消费者判断队列为空 -> 释放锁（此时尚未进入休眠） -> 生产者迅速拿到锁，插入数据并发送 `signal` 信号 -> 消费者此时才进入休眠 -> **信号提前触发丢失，消费者陷入永久死等**。
+> **核心原因：保证“判断条件”与“进入等待队列休眠”操作的原子性，彻底避免因竞态条件导致的丢失唤醒（Lost Wakeup）与死锁。**
+
+**1. `pthread_cond_wait` 内部执行流程：**
+- **原子操作**：**释放传入的互斥锁 `mutex`** 并 **将当前线程加入条件变量 `cond` 的等待队列中挂起（休眠）**；
+- **唤醒返回**：当收到 `pthread_cond_signal` 或 `pthread_cond_broadcast` 被唤醒时，**自动重新竞争并获取 `mutex`**，成功持锁后函数才返回。
+
+**2.条件变量的标准使用模式如下：**
+
+```c
+pthread_mutex_lock(&mutex);
+while (condition_is_false) {      // 步骤A：检查条件
+    pthread_cond_wait(&cond, &mutex); // 步骤B：进入等待
+}
+// 执行业务逻辑...
+pthread_mutex_unlock(&mutex);
+```
+**如果 mutex 不需要预先持有（假设的错误设计）：**  
+如果在步骤 A 和步骤 B 之间没有 mutex 保护，会发生以下致命序列：
+1. **线程 T1** 检查条件，发现为 `false`，准备调用 wait。
+2. **⚠️ 危险窗口期 ⚠️**：就在 T1 刚判断完 false、还没真正进入内核等待队列的这一瞬间...
+3. **线程 T2** 修改了共享状态使条件变为 `true`，并调用了 `pthread_cond_signal`。
+4. 因为 T1 还没在等待队列里，T2 的信号被**丢失**了。
+5. **线程 T1** 终于执行 wait，进入睡眠。
+6. **结果**：条件已经满足，但 T1 永远睡下去了（死锁/挂起）。
+**当 mutex 被预先持有时：**  
+Mutex 保证了从“检查条件”到“`pthread_cond_wait` 内部将线程加入等待队列并释放锁”这一整个过程是**原子的**（相对于其他持有同一把锁的线程而言）。T2 无法在 T1 检查条件和进入等待之间插入 signal 操作，因为 T2 也必须先获取这把 mutex 才能修改条件和发送信号。
+`pthread_cond_wait` 并不是一个简单的 "wait"，它实际上是一个复合操作。在持有 mutex 的前提下，它在内部**原子地**执行以下三步：
+将当前线程加入条件变量的等待队列 → 释放传入的 mutex → 阻塞当前线程，直到被唤醒。
+> **关键点**：步骤 1 和步骤 2 是原子的。这意味着不存在“已释放锁但尚未加入等待队列”或“已加入等待队列但仍持有锁（导致其他线程无法发信号）”的中间状态。这个原子性只有在调用者已经持有 mutex 时才有意义，因为它定义了临界区的边界。
+
+**3. 正面解析：内核原子操作如何解决问题**
+通过将 `mutex` 传入 `pthread_cond_wait`，底层（Futex 机制）将 **“加入等待队列”** 和 **“释放互斥锁”** 封装为不可分割的原子操作：
+- 当生产者抢到锁并调用 `pthread_cond_signal` 时，能 **100% 保证消费者已经安全进入等待队列**，绝不会遗漏任何信号。
+- 唤醒返回时重新持锁，确保进入临界区操作共享队列时具备互斥安全性。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as 消费者线程
+    participant K as 内核 / 条件变量
+    participant M as 互斥锁 (Mutex)
+    participant P as 生产者线程
+
+    C->>M: 1. 加锁 pthread_mutex_lock()
+    Note over C: 2. 检查条件：队列为空
+    C->>K: 3. 调用 pthread_cond_wait(&cond, &mutex)
+    Note over K: 【原子操作】加入 cond 等待队列并释放锁 M
+    K-->>M: 释放锁 M
+    
+    P->>M: 4. 生产者获取锁 M 成功
+    Note over P: 5. 插入数据到队列
+    P->>K: 6. pthread_cond_signal(&cond)
+    Note over K: 此时消费者必定已在等待队列中，精准唤醒！
+    P->>M: 7. 生产者释放锁 M
+    
+    K-->>C: 8. 唤醒消费者并自动重新竞争 lock(M)
+    Note over C: 9. 拿到锁返回，继续后续逻辑
+```
 
 #### Q2：为什么检查条件必须使用 `while` 循环，而不能用 `if`？
+
+**错误示例（使用 if）：**
+```c
+pthread_mutex_lock(&mutex);
+if (queue_is_empty()) {        // ❌ 错误！
+    pthread_cond_wait(&cond, &mutex);
+}
+// 执行消费逻辑
+int item = queue_dequeue();
+pthread_mutex_unlock(&mutex);
+```
+
+**正确示例（使用 while）：**
+```c
+pthread_mutex_lock(&mutex);
+while (queue_is_empty()) {     // ✅ 正确！
+    pthread_cond_wait(&cond, &mutex);
+}
+// 执行消费逻辑
+int item = queue_dequeue();
+pthread_mutex_unlock(&mutex);
+```
+
+> [!WARNING]
+> **原因分析：**
+> 1. **虚假唤醒（Spurious Wakeup）**：在 Linux 内核调度或异常信号处理时，`pthread_cond_wait` 可能会在没有收到显式 `signal` 的情况下异常返回。使用 `while` 循环可以确保条件重新检查，避免直接执行后续代码。
+> 2. **多消费者抢占**：若使用 `pthread_cond_broadcast` 唤醒了多个消费者，其中一个消费者先抢到锁并消费掉了数据；后续消费者被唤醒拿到锁时，队列已经变为空。若使用 `if` 会直接向下执行导致非法访问；使用 `while` 则会重新检查条件，确保队列非空才消费。
+
+**时间线对比：**
+
+| 场景 | 使用 if | 使用 while |
+|------|---------|------------|
+| 唤醒时队列非空 | ✅ 正常消费 | ✅ 正常消费 |
+| 唤醒时队列为空 | ❌ 直接消费（非法访问） | ✅ 重新检查条件，继续等待 |
+| 虚假唤醒 | ❌ 直接执行后续代码 | ✅ 重新检查条件，继续等待 |
+
+**关键区别：**
+- **if**：只检查一次条件，遇到虚假唤醒或队列被其他消费者消费掉，就会出错
+- **while**：每次被唤醒后都重新检查条件，确保安全
+
 ```c
 // 正确范式：
 pthread_mutex_lock(&mutex);
-while (is_condition_false()) { // 必须使用 while，严禁使用 if！
+while (is_condition_false()) { // 必须使用 while，严禁使用 if
     pthread_cond_wait(&cond, &mutex);
 }
 // 执行业务逻辑
 pthread_mutex_unlock(&mutex);
 ```
-> [!WARNING]
-> **原因分析：**
-> 1. **虚假唤醒（Spurious Wakeup）**：在 Linux 内核调度或异常信号处理时，`pthread_cond_wait` 可能会在没有收到显式 `signal` 的情况下异常返回。
-> 2. **多消费者抢占**：若使用 `pthread_cond_broadcast` 唤醒了多个消费者，其中一个消费者先抢到锁并消费掉了数据；后续消费者被唤醒拿到锁时，队列已经变为空。若使用 `if` 会直接向下执行导致非法访问；使用 `while` 则会重新检查条件。
 
 ### 4. 经典代码范式：生产者-消费者模型
 ```c
