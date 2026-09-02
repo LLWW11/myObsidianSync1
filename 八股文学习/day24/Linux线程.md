@@ -18,16 +18,17 @@
 ├──────────────────────────────────┤
 │       Thread 1 Stack              │
 │       PC 计数器、寄存器组            │
-│                                   │
 ├──────────────────────────────────┤
 │       Thread 2 Stack              │
-│                                   │
+│       PC 计数器、寄存器组            │
 ├──────────────────────────────────┤
 │       Thread 3 Stack              │
+│       PC 计数器、寄存器组            │
 └───────────────────────────────────┘
 ```
 
-### 2. 线程与进程的区别（高频必背）
+### 2. 线程与进程的区别
+
 | 维度 | 进程（Process） | 线程（Thread） |
 | :--- | :--- | :--- |
 | **角色定位** | 操作系统**分配资源**的基本单位 | CPU **独立调度和执行**的基本单位 |
@@ -47,6 +48,26 @@
   - 每个线程在内核中都有独立的 `TID`（通过 `gettid()` 获取，内核调度标识）；
   - 同一进程内的所有线程通过 `getpid()` 获取到的进程号（`TGID`，线程组 ID）相同；
   - `pthread_self()` 返回的是 POSIX 线程库维护的线程 ID（内存地址指针），仅在进程内部唯一。
+
+用户态创建线程不使用`clone()`，基本流程
+
+```c
+#include <stdio.h>
+#include <pthread.h>
+void *thread_func(void *arg)   //新线程执行函数
+{
+    printf("child thread running\n");
+    return NULL;
+}
+
+int main()
+{
+    pthread_t tid; //线程ID
+    pthread_create(&tid, NULL, thread_func, NULL);//创建线程，默认属性，没有参数要给新线程函数
+    pthread_join(tid, NULL); //阻塞等待 tid 对应的线程退出
+    return 0;
+}
+```
 
 ### 4. 线程私有资源 vs 线程共享资源
 * **线程私有（Private）**：
@@ -109,7 +130,40 @@ int pthread_mutex_lock(pthread_mutex_t *mutex);    // 阻塞加锁
 int pthread_mutex_trylock(pthread_mutex_t *mutex); // 非阻塞加锁（失败立即返回 EBUSY）
 int pthread_mutex_unlock(pthread_mutex_t *mutex);  // 解锁（必须由持锁者释放）
 ```
+一个例子：
+```c
+#include <stdio.h>
+#include <pthread.h>
 
+int count = 0;
+pthread_mutex_t mutex;
+void *thread_func(void *arg)
+{
+    int i;
+    for (i = 0; i < 100000; i++)
+    {
+        pthread_mutex_lock(&mutex);
+        count++;
+        pthread_mutex_unlock(&mutex);
+    }
+    return NULL;
+}
+
+int main()
+{
+    pthread_t t1;
+    pthread_t t2;
+
+    pthread_mutex_init(&mutex, NULL);
+    pthread_create(&t1, NULL, thread_func, NULL);
+    pthread_create(&t2, NULL, thread_func, NULL);
+    pthread_join(t1, NULL);
+    pthread_join(t2, NULL);
+    printf("count = %d\n", count);
+    pthread_mutex_destroy(&mutex);
+    return 0;
+}
+```
 ### 3. 互斥锁底层实现：Futex（Fast Userspace Mutex）
 - **无竞争情况（快速路径 Fast Path）**：在用户态通过原子汇编指令（如 x86 的 `CMPXCHG` CAS 操作）更新锁状态，无需陷入内核，开销仅几纳秒。
 - **有竞争情况（慢速路径 Slow Path）**：当发现锁已被占用时，调用 `sys_futex()` 系统调用进入内核，将线程加入等待队列并挂起（Sleeping），让出 CPU。
