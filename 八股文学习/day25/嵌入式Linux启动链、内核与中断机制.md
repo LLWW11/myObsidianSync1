@@ -58,7 +58,7 @@
 
 ---
 
-### 2. SPL (Secondary Program Loader, Stage 1)
+### 2.二级程序加载器 SPL (Secondary Program Loader, Stage 1)
 * **为什么需要 SPL？**
   * 完整版 U-Boot 功能丰富（包含网络、USB、文件系统等各类驱动），二进制文件通常有几百 KB 到数 MB，片内 SRAM 空间不足以容纳。
   * 而外部大容量 DDR 内存必须经过复杂的时序与控制器初始化后才能使用。SPL 就是在 SRAM 中运行的“轻量级前驱”。
