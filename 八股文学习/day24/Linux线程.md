@@ -164,6 +164,8 @@ int main()
     return 0;
 }
 ```
+理论结果 `count = 200000`
+
 ### 3. 互斥锁底层实现：Futex（Fast Userspace Mutex）
 - **无竞争情况（快速路径 Fast Path）**：在用户态通过原子汇编指令（如 x86 的 `CMPXCHG` CAS 操作）更新锁状态，无需陷入内核，开销仅几纳秒。
 - **有竞争情况（慢速路径 Slow Path）**：当发现锁已被占用时，调用 `sys_futex()` 系统调用进入内核，将线程加入等待队列并挂起（Sleeping），让出 CPU。
@@ -188,22 +190,20 @@ int main()
 ```c
 #include <pthread.h>
 
-// 静态初始化
+// 定义一个条件变量
 pthread_cond_t cond = PTHREAD_COND_INITIALIZER;
-
+// 初始化与销毁
 int pthread_cond_init(pthread_cond_t *cond, const pthread_condattr_t *attr);
 int pthread_cond_destroy(pthread_cond_t *cond);
-
-// 等待条件成立
+// 等待条件成立（pthread_mutex_t *mutex是已经被持有的）
 int pthread_cond_wait(pthread_cond_t *cond, pthread_mutex_t *mutex);
 int pthread_cond_timedwait(pthread_cond_t *cond, pthread_mutex_t *mutex, const struct timespec *abstime);
-
 // 通知唤醒
 int pthread_cond_signal(pthread_cond_t *cond);    // 唤醒至少一个等待线程
 int pthread_cond_broadcast(pthread_cond_t *cond); // 唤醒所有等待线程
 ```
 
-### 3. 条件变量两大核心面试死穴（必考！）
+### 3. 条件变量两大核心面试死穴
 
 #### Q1：为什么 `pthread_cond_wait` 必须传入一个已经持有的互斥锁？
 > [!IMPORTANT]
