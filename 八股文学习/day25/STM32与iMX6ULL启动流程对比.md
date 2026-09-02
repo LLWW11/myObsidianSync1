@@ -1,131 +1,168 @@
+# STM32 与 i.MX6ULL 启动流程对比详解
 
-
----
-
-## 一、核心架构与启动全景对比
-
-嵌入式微控制器（MCU，如 STM32）与嵌入式应用处理器（MPU/SoC，如 i.MX6ULL）在硬件架构与定位上有着本质差异：
-* **STM32（Cortex-M 系列）**：无 MMU，注重确定性与极速响应，采用**单阶段极简启动**与**片内就地执行（XIP）**；
-* **i.MX6ULL（Cortex-A 系列）**：配备 MMU，运行多任务复杂操作系统（Linux），采用**多阶段分层引导**与**外部 DDR 内存执行**。
-
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                                STM32 启动全景 (单阶段 / XIP)                             │
-├────────────────────────────────────────────────────────────────────────────────────────┤
-│ 上电复位 ──► 硬件采样 BOOT ──► 硬件自动读取向量表(0x0/0x4) ──► Reset_Handler ──► main()  │
-│              (映射 Flash)       (取 MSP & PC)                   (时钟/.data/.bss)  (用户代码) │
-│                                                                                        │
-│ 特点：全程在片内 Flash 就地执行(XIP)，硬件自动完成栈和入口装载，毫秒级启动                  │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                              i.MX6ULL 启动全景 (多阶段 / DDR+OS)                         │
-├────────────────────────────────────────────────────────────────────────────────────────┤
-│ 上电复位 ──► 片内 BootROM ──► 解析 IVT/DCD ──► 一步加载 U-Boot ──► U-Boot 引导 ──► Linux 内核│
-│              (读 BOOT 引脚)    (自动配置 DDR)   (写入 DDR 内存)    (加载 zImage/DTB) (挂载 rootfs)│
-│                                                                                        │
-│ 特点：硬件+固件引导，DCD 表免去 SPL，多阶段解耦，代码在外部 DDR 运行，秒级启动            │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+> **核心导读**：
+> 本篇系统梳理 **微控制器（MCU，以 STM32 Cortex-M 为代表）** 与 **微处理器（MPU，以 i.MX6ULL Cortex-A 为代表）** 的启动全流程、底层硬件与软件交互机制，以及二者在多级引导、存储架构、DDR/外设初始化上的本质区别与面试高频考点。
 
 ---
 
-## 二、逐环节横向对比详细表格
+## 一、STM32 启动流程（Cortex-M 体系）
 
-| 对比环节 | STM32 (基于 Cortex-M4/M3/M7) | NXP i.MX6ULL (基于 Cortex-A7) |
-| :--- | :--- | :--- |
-| **1. 启动模式选择** | 通过 **`BOOT0` / `BOOT1`** 两个引脚的电平采样，选择从 **Flash、SRAM 或 System Memory (ISP 串口烧录)** 启动。 | 通过 **`BOOT_MODE[1:0]`** 引脚与多达 8~16 路 **`BOOT_CFG`** 引脚（或片内 eFuse 熔丝）选择介质（**eMMC、SD 卡、NAND、QSPI、USB 下载**）。 |
-| **2. 第一条指令与执行者** | **无引导固件，硬件直接取指**：硬件控制器自动从映射后的 `0x0000_0000` 读取前 8 字节初始化 `MSP` 和 `PC`。 | **执行片内固化 BootROM 固件**：CPU 复位跳转到芯片内部只读 ROM 中的代码，由 BootROM 软件解析存储介质。 |
-| **3. 内存与执行环境** | **片内 NOR Flash + 片内 SRAM**：<br>• SRAM 上电即用（硬件电路就绪，无需软件初始化）；<br>• 代码直接在 Flash 中取指运行（**XIP 就地执行**）。 | **片内 ROM/SRAM $\to$ 外部大容量 DDR3/LPDDR2**：<br>• 外部 DDR 结构复杂，必须初始化时钟、时序、校准后才能使用；<br>• 代码在 DDR 中高速执行。 |
-| **4. 内存控制器的初始化方式** | **不需要软件初始化内存**：片内 SRAM 上电即可通过总线访问。 | **通过 DCD (Device Configuration Data) 表**：<br>镜像自带 DCD 数据表，**BootROM 内部引擎直接解析 DCD 寄存器列表**，自动完成 DDR 初始化（通常无需额外 SPL 阶段）。 |
-| **5. 引导加载器 (Bootloader)** | **通常无**（除极少数用于 IAP 在线升级的自定义小 Bootloader 之外，默认单阶段直入）。 | **标准配备二级加载器 (U-Boot)**：<br>BootROM 将完整的 `u-boot.imx` 读入 DDR 内存并执行，负责外设管理、网络调试与内核引导。 |
-| **6. 启动配置与数据结构** | **中断向量表 (Vector Table)**：<br>起始放置初始栈顶指针 `_estack` 和中断/异常处理函数指针数组。 | **IVT (Image Vector Table) + Boot Data + DCD**：<br>在 SD/eMMC 镜像偏移处放置 IVT 头部，描述 DCD 地址、入口地址、加载大小。 |
-| **7. 汇编入口与 C 环境准备** | **`Reset_Handler`**：<br>• 调用 `SystemInit()` 配时钟；<br>• 搬移 `.data` 段到 SRAM，清零 `.bss` 段；<br>• `bl main` 进入 C 语言。 | **`_start` (U-Boot/Kernel)**：<br>• 设置 SVC/HYP 模式，关 Cache/MMU；<br>• 建立临时页表、初始化重定位；<br>• 最终解压并跳转内核 `start_kernel`。 |
-| **8. 硬件描述与驱动适配** | **代码硬编码 / 固件库配置**：<br>外设基地址、中断号硬编码在头文件（如 `stm32f4xx.h`）中，HAL 库直接读写寄存器。 | **设备树 (Device Tree / `.dts` / `.dtb`)**：<br>硬件资源与驱动代码彻底解耦，U-Boot 将 `.dtb` 传递给内核，内核动态解析并与驱动匹配。 |
-| **9. 终点目标与执行载体** | 跳转到用户的 **`main()`** 函数，运行裸机循环 `while(1)` 或 FreeRTOS 任务调度器。 | 启动 **Linux 内核**，挂载根文件系统（rootfs），生成 **PID 1 进程 (`/sbin/init`)** 并拉起用户态多进程/多线程服务。 |
-| **10. 启动时间开销** | **毫秒级（通常 5ms ~ 50ms）**，上电即就绪。 | **秒级（通常 1.5s ~ 8s+）**，需经历外设自检、解压、内核探测与服务拉起。 |
-
----
-
-## 三、各平台启动机制深层剖析
-
-### 1. STM32 (Cortex-M) 启动机制详解
+STM32 采用典型的 MCU 架构，支持 **XIP（eXecute In Place，芯片内 Flash 原地执行）**。其启动流程可划分为 **硬件复位与引脚重映射** 以及 **汇编启动文件（`startup_xxx.s`）引导** 两个阶段。
 
 ```mermaid
-sequenceDiagram
-    participant HW as 硬件逻辑
-    participant Flash as 片内 Flash (0x08000000)
-    participant Core as CPU 内核 (Cortex-M)
-    participant Code as Reset_Handler / C环境
-
-    HW->>Flash: 采样 BOOT 引脚，映射 Flash 到 0x0000_0000
-    HW->>Core: 自动读取 0x0000_0000 (4字节) -> 写入 MSP 栈顶寄存器
-    HW->>Core: 自动读取 0x0000_0004 (4字节) -> 写入 PC 程序计数器
-    Core->>Code: 跳转到 Reset_Handler
-    Note over Code: 1. 执行 SystemInit() 配置系统时钟树<br/>2. 搬移 .data 段 (Flash -> SRAM)<br/>3. 清零 .bss 段 (SRAM)<br/>4. 跳转 main()
+flowchart TD
+    A[上电复位 / Release Reset] --> B[采样 BOOT0 / BOOT1 引脚]
+    B --> C[总线地址重映射到 0x0000 0000]
+    C --> D[硬件自动从 0x0000 0000 读取 MSP]
+    D --> E[硬件自动从 0x0000 0004 读取 PC]
+    E --> F[跳转执行 Reset_Handler 汇编]
+    F --> G[调用 SystemInit - 配置系统时钟/PLL/总线]
+    G --> H[调用 __main - C 运行时库初始化]
+    subgraph C Runtime Init [__main 运行时环境建立]
+        H1[搬运 .data 段: Flash 复制到 SRAM]
+        H2[清零 .bss 段: SRAM 对应区域清零]
+        H3[初始化 C 库函数与堆栈]
+        H1 --> H2 --> H3
+    end
+    H --> C Runtime Init
+    C Runtime Init --> I[跳转进入用户 main 函数]
 ```
 
-* **硬件自动取指**：Cortex-M 内核上电后不需要运行任何 ROM 固件，硬件逻辑直接读取中断向量表的前两个字（Word）：
-  1. `0x0000_0000`：主堆栈指针初始值（`MSP`）；
-  2. `0x0000_0004`：复位向量（`Reset_Handler` 的物理地址）。
-* **XIP 就地执行**：片内集成的 NOR Flash 支持随机按字节寻址取指，代码直接在 Flash 内部执行，只有全局/静态变量和堆栈位于片内 SRAM。
+### 1. 硬件阶段：BOOT 引脚采样与地址重映射
+在复位信号释放的瞬间，芯片硬件根据 **BOOT0** 和 **BOOT1** 引脚的电平状态选择启动物理介质：
+
+| BOOT0 | BOOT1 | 启动模式 | 存储介质与地址映射 |
+| :---: | :---: | :---: | :--- |
+| **0** | **X** | **主 Flash 存储器 (Main Flash)** | 默认模式。Flash 实际基地址为 `0x0800 0000`，硬件将其**重映射（Alias）**到 `0x0000 0000`。 |
+| **1** | **0** | **系统存储器 (System Memory)** | 运行 ST 原厂固化的 ROM Bootloader（支持串口/USB ISP 固件烧录），地址位于 `0x1FFF xxxx`。 |
+| **1** | **1** | **内置 SRAM** | 用于在 RAM 中调试或紧急恢复，地址为 `0x2000 0000`，映射到 `0x0000 0000`。 |
+
+> **关键机制**：ARM Cortex-M 内核硬件逻辑固定从 `0x0000 0000` 处取指。STM32 的总线矩阵利用**地址重映射（Memory Remapping）**将目标介质映射到 `0x0000 0000`。
+
+### 2. 硬件复位动作：读取 MSP 与 PC
+当芯片复位信号释放后，Cortex-M 内核自动执行以下两步（纯硬件操作）：
+1. **读取初始栈顶指针（MSP）**：从 `0x0000 0000`（即 Flash `0x0800 0000`）处读取 4 字节加载到 **MSP (Main Stack Pointer)**。
+2. **读取复位中断向量（PC）**：从 `0x0000 0004`（即 Flash `0x0800 0004`）处读取 4 字节加载到 **PC (Program Counter)**，指向复位处理函数 `Reset_Handler`（最低位为 1，指示 Thumb 指令模式）。
+
+### 3. 软件阶段：启动汇编文件 (`startup_stm32xxx.s`)
+进入 `Reset_Handler` 后依次执行：
+1. **调用 `SystemInit()`**：
+   - 切换时钟源、使能外部高速晶振（HSE）；
+   - 配置 PLL（锁相环）倍频参数，配置 AHB/APB 总线分频和 Flash 访问延迟（Latency）。
+2. **调用 `__main`（C 运行库初始化入口）**：
+   - **搬运 `.data` 段**：将已赋初值的全局/静态变量从 Flash 拷贝到 SRAM；
+   - **清零 `.bss` 段**：将未初始化或初值为 0 的全局/静态变量所在的 SRAM 区域清零；
+   - **初始化 C 库环境与堆栈**。
+3. **跳转至 `main()`**：进入用户的 C 语言主逻辑。
 
 ---
 
-### 2. i.MX6ULL 启动机制与 DCD 剖析
+## 二、i.MX6ULL 启动流程（Cortex-A7 体系）
 
-i.MX6ULL 镜像文件（`u-boot.imx`）头部包含了专有的启动头结构：
+i.MX6ULL 是应用级微处理器（MPU），片内没有大容量 Flash，采用 **多级引导（Multi-Stage Bootloading）** 机制：
+**Boot ROM (片内固化) ➔ Bootloader (U-Boot / SPL) ➔ Linux Kernel ➔ Rootfs (根文件系统)**。
 
+```mermaid
+flowchart TD
+    A[上电复位 / POR] --> B[阶段 1: 固化 Boot ROM]
+    subgraph Boot_ROM [片内固化 Boot ROM 阶段]
+        B --> B1[采样 BOOT_MODE 与 eFUSE / BOOT_CFG]
+        B1 --> B2[初始化片内 OCRAM/基础时钟]
+        B2 --> B3[从外存读取 IVT/Boot Data/DCD 头部]
+        B3 --> B4[解析 DCD: 硬件控制器配置外部 DDR3]
+        B4 --> B5[将 U-Boot 镜像加载到 DDR3/OCRAM]
+        B5 --> B6[HAB 安全认证与合法性校验]
+        B6 --> B7[跳转到 U-Boot 入口 _start]
+    end
+    B7 --> C[阶段 2: U-Boot 引导阶段]
+    subgraph U_Boot [U-Boot 阶段]
+        C --> C1[汇编阶段 start.S: 关中断/设 SVC/失效 Cache 与 MMU]
+        C1 --> C2[重定位自身到 DDR 高地址]
+        C2 --> C3[C 语言阶段 board_init_f/r: 驱动串口/网络/MMC]
+        C3 --> C4[执行 bootcmd: 加载 zImage 和 DTB 到 DDR]
+        C4 --> C5[调用 bootz 跳转到 Linux 内核入口]
+    end
+    C5 --> D[阶段 3: Linux 内核启动]
+    subgraph Linux_Kernel [Kernel 阶段]
+        D --> D1[汇编阶段 head.S: 建立页表/使能 MMU]
+        D1 --> D2[C 语言阶段 start_kernel: 初始化驱动/子系统/调度器]
+        D2 --> D3[挂载根文件系统 Rootfs EXT4/NFS/UBIFS]
+        D3 --> D4[启动 1 号进程 /sbin/init]
+    end
+    D4 --> E[阶段 4: 用户空间运行 App / Shell]
 ```
-+-------------------------------------------------------------+
-|               i.MX6ULL 镜像文件结构 (u-boot.imx)             |
-+-------------------------------------------------------------+
-| 1. 启动填充偏移 (如 SD/eMMC 偏移 1KB / 0x400 字节)            |
-+-------------------------------------------------------------+
-| 2. IVT (Image Vector Table / 镜像向量表，描述入口与各段地址)   |
-+-------------------------------------------------------------+
-| 3. Boot Data (描述镜像加载到内存的目标地址与大小)            |
-+-------------------------------------------------------------+
-| 4. DCD 表 (Device Configuration Data / 寄存器配置列表)      | ───► 【核心！】
-|    包含初始化 DDR 控制器、引脚复用(IOMUX)、时钟(CCM) 的寄存器参数 |      由 BootROM 解释执行
-+-------------------------------------------------------------+
-| 5. 完整 U-Boot 二进制镜像 (u-boot.bin)                       |
-+-------------------------------------------------------------+
-```
 
-* **BootROM 的 DCD 解析引擎**：
-  * 常规 Cortex-A 芯片（如全志、TI）必须使用 **SPL** 运行在片内 SRAM 中初始化 DDR。
-  * i.MX6ULL 的片内 BootROM 固件自带了 **DCD 解释器**。BootROM 读取存储介质头部的 DCD 表，直接在 BootROM 阶段按表写入寄存器完成 DDR 内存初始化。
-  * 因此 i.MX6ULL 可以**省去 SPL 阶段，一步直接将几百 KB ~ 1MB 的完整 U-Boot 镜像搬入外部 DDR**（如 `0x87800000`）并跳转执行。
+### 1. 阶段 1：片内固化 Boot ROM 阶段（硬件引导）
+芯片内部固化了一段只读的 ROM 代码（Boot ROM），上电时 CPU 自动从 Boot ROM 执行：
+1. **采样启动模式引脚与 eFUSE**：
+   - 检查 `BOOT_MODE[1:0]` 引脚（如 `01` 为开发模式/USB OTG 下载，`10` 为内部 Boot 模式）；
+   - 在内部 Boot 模式下，读取 `BOOT_CFG` 引脚或芯片内部的 **eFUSE** 熔丝配置，确定外存介质类型（SD 卡、eMMC、NAND Flash、QSPI NOR Flash 等）。
+2. **初始化片内资源**：
+   - 初始化基础系统时钟、看门狗以及片内高速 SRAM（**OCRAM**，On-Chip RAM，约 128KB）。
+3. **解析头部信息（IVT / Boot Data / DCD）**：
+   - **IVT (Image Vector Table)**：镜像向量表，提供入口点、DCD 指针、自检验指针等；
+   - **Boot Data**：指示代码在内存中的起始加载地址和长度；
+   - **DCD (Device Configuration Data)**：**设备配置数据表**。Boot ROM 解析 DCD 中的寄存器配置序列，**直接初始化外部 DDR3 控制器**（使得外部大容量 DDR3 内存立即可用）。
+4. **加载镜像并跳转**：
+   - 将 U-Boot 镜像从外存（SD/eMMC）读入 DDR3 中；
+   - 若开启了 HAB（High Assurance Boot），进行签名验签；
+   - 最后直接跳转至 U-Boot 入口地址。
+
+### 2. 阶段 2：U-Boot 引导加载程序阶段
+1. **汇编阶段 (`arch/arm/cpu/armv7/start.S`)**：
+   - 设置 CPU 进入 SVC 模式（Supervisor Mode）；
+   - 关闭所有中断（IRQ/FIQ）、禁用并使能/清空 I-Cache、D-Cache 和 TLB；
+   - 失效 MMU（此时运行在物理地址）；
+   - 板级底层准备并进行**自身代码重定位（Relocation）**到 DDR 的高端内存。
+2. **C 阶段 (`board_init_f` -> `board_init_r`)**：
+   - 初始化串口控制台、定时器、MMC/SD 卡驱动、以太网驱动；
+   - 解析环境变量（如 `bootdelay`、`bootcmd`、`bootargs`）；
+   - 从存储介质读取 Linux 内核镜像（`zImage`）和设备树（`imx6ull-xxx.dtb`）到 DDR 指定地址；
+   - 执行 `bootz` 命令，将控制权和设备树指针交给内核。
+
+### 3. 阶段 3：Linux 内核与用户空间启动
+1. **汇编阶段 (`arch/arm/kernel/head.S`)**：
+   - 校验机器 ID / 处理器 ID，解析设备树 blob（DTB）；
+   - 创建粗粒度初始页表，**正式开启 MMU（内存管理单元）**，从物理地址切换到虚拟地址空间。
+2. **C 阶段 (`init/main.c: start_kernel`)**：
+   - 初始化内存管理、中断子系统、调度器、设备驱动（基于设备树匹配）；
+   - 挂载根文件系统（Rootfs，如 EMMC 上的 EXT4 分区或网络 NFS）；
+   - 派生并启动第 1 号用户进程 `/sbin/init`（如 BusyBox init 或 Systemd），最终进入用户登录 Shell 或应用程序。
 
 ---
 
-## 四、深层机理差异拆解（面试深度问答）
+## 三、STM32 与 i.MX6ULL 启动流程全方位对比
 
-### Q1: 为什么 STM32 可以直接在 Flash 里跑代码（XIP），而 Linux/i.MX6ULL 必须把代码搬进 DDR？
-> **答**：
-> 1. **存储介质接口差异**：
->    * STM32 内部集成了 **NOR Flash**，具备并行地址线和数据线，支持**随机按字节寻址**，CPU 指令预取流水线可以直接从 Flash 读取机器码指令执行（XIP）。
->    * i.MX6ULL 运行 Linux 系统需要几十 MB 到数 GB 空间，通常使用 **SD 卡、eMMC 或 NAND Flash**。这些介质是**基于块/扇区传输的，不支持 CPU 按字节随机寻址执行指令**。
-> 2. **带宽与吞吐需求**：
->    * Linux 运行涉及大量多任务并发、虚拟内存换页与缓存交互，即使使用外部 SPI NOR Flash，几十 MB/s 的总线带宽也远远无法满足需求，必须搬运到数百 MHz 甚至数 GHz 的 **DDR 内存** 中运行。
-
-### Q2: 为什么 STM32 上电就能直接使用 SRAM，而 i.MX6ULL 必须初始化 DDR 控制器？
-> **答**：
-> * **STM32 的 SRAM**：芯片内部集成了静态随机存取存储器（SRAM），由晶体管双稳态触发器构成，**上电硬件电路自动就绪**，无需软件配置任何时序、时钟或刷新参数。
-> * **i.MX6ULL 的 DDR 内存**：外部动态内存（DRAM/DDR）利用电容存储电荷，具有严格的行/列地址选通时序（tRCD/tRP/CL）、阻抗校准（ZQ Calibration）、延迟锁定环（DLL）以及周期性刷新机制。这些**必须在启动早期由软件（或 BootROM DCD 表）精确配置 DDR 控制器寄存器**后才能读写。
-
-### Q3: 为什么通常 Cortex-A 芯片需要 SPL，而 i.MX6ULL 通常不需要？
-> **答**：
-> * **通用 Cortex-A 方案**：BootROM 仅能把极小（如 16KB ~ 32KB）的代码读入片内 SRAM。因此需要第一阶段引导加载器 **SPL**，在 SRAM 中执行以完成 DDR 初始化，再将完整的 U-Boot 载入 DDR。
-> * **i.MX6ULL 专有设计**：NXP 在 BootROM 中内嵌了 **DCD（设备配置数据）解析器**。BootROM 读取镜像头部的 DCD 表并自动向 DDR 控制器写入配置参数，直接在 BootROM 阶段就完成了 DDR 的初始化，从而可以直接一步将完整的 U-Boot 镜像读入 DDR，无需额外编译和加载 SPL。
+| 对比维度 | STM32 (MCU / Cortex-M) | i.MX6ULL (MPU / Cortex-A) |
+| :--- | :--- | :--- |
+| **芯片定位** | 单片微控制器（Microcontroller） | 应用级微处理器（Application Processor） |
+| **CPU 内核** | Cortex-M3 / M4 / M7 / M33 | Cortex-A7 (ARMv7-A) |
+| **内存管理单元 (MMU)** | **无 MMU**（仅有 MPU 内存保护单元），运行在物理地址 | **具备硬件 MMU**，支持虚拟内存与进程空间隔离 |
+| **代码执行方式** | **XIP 原地执行**（直接在片内 Flash 中取指运行） | **Load & Run 搬运执行**（从慢速外存搬运到 DDR 运行） |
+| **引导阶段分层** | **单阶段引导**：硬件复位 ➔ `startup.s` ➔ `main()` | **多阶段引导**：Boot ROM ➔ U-Boot ➔ Linux ➔ App |
+| **外部 RAM / DDR 初始化** | 启动初无需外接 RAM；若有 FSMC/FMC 外扩 SDRAM，通常在 `SystemInit` 阶段软件初始化 | **必须在 Boot ROM 阶段通过 DCD 表初始化 DDR3**，才能加载后续系统 |
+| **中断向量表机制** | 硬件固定从 `0x00000000` 读取 MSP 和 PC，支持向量表偏移（VTOR） | 向量表支持高低地址配置（Hivecs / VBAR），但上电强制由片内 Boot ROM 接管 |
+| **启动速度** | **毫秒级（ms）**，上电几乎瞬间运行 | **秒级（s）**，涉及多级解压、驱动加载与文件系统挂载 |
+| **启动存储介质** | 片内 NOR Flash（内部总线直连） | 外部 SD 卡 / eMMC / NAND Flash / QSPI Flash 等 |
 
 ---
 
-## 五、面试总结一分钟口述范式
+## 四、面试高频核心追问
 
-> “**STM32 与 i.MX6ULL 的启动本质上是『MCU 极简直启』与『应用处理器多级分层引导』的区别**：
->
-> 1. **引导机制**：STM32 完全由硬件主导，上电后硬件自动从 Flash 向量表读取 MSP 栈顶和 PC 入口，在片内 Flash **就地执行 (XIP)**，直接跳入 `Reset_Handler` 和 `main()`，几毫秒内即可启动；
-> 2. **i.MX6ULL 引导**：上电先执行芯片固化的 **BootROM**，BootROM 解析存储介质中的 **IVT/DCD 头部数据自动完成外部 DDR 的初始化**，然后直接将 **U-Boot** 加载到 DDR 中运行；再由 U-Boot 加载 **Linux 内核镜像与设备树 (DTB)**，完成 MMU、调度器与驱动初始化，最终挂载 **根文件系统** 并拉起 **init (PID 1)** 进程；
-> 3. **核心本质差异**：在于是否包含 MMU 虚拟内存映射、是否依赖外部 DDR 内存控制器初始化、以及代码是片内 Flash 直接取指还是由 Bootloader 搬运至外部 RAM 运行。”
+### 1. 为什么 STM32 可以做到上电即运行，而 i.MX6ULL 需要复杂的 Bootloader？
+- **存储介质与总线架构**：
+  - STM32 拥有大容量片内 eFlash，通过高速内部总线与 CPU 互联，支持**随机地址寻址与片上执行（XIP）**；
+  - i.MX6ULL 运行复杂的 Linux 系统（内核+文件系统通常几十 MB 至数 GB），片内无法集成如此巨大的 Flash，必须外挂 SD/eMMC/NAND。这些外存为块设备接口（如 SDIO/EMMC 协议），**CPU 无法直接在上面按字节寻址执行代码**，必须通过 Bootloader 分阶段将代码读取加载至高速 DDR3 内存中运行。
+
+### 2. i.MX6ULL 的 DCD 是什么？它的核心作用是什么？
+- **答**：DCD 即 **Device Configuration Data（设备配置数据）**，是附加在 U-Boot 镜像头部的一段寄存器配置序列。
+- **作用**：Boot ROM 是出厂固化的，无法预知板载具体使用的是何种型号与时序的 DDR3 颗粒。通过读取镜像头部的 DCD 表，Boot ROM 能够按照配置**自动写入 IOMUX 与 MMDC 寄存器完成 DDR3 控制器的初始化**，为随后将 U-Boot 完整加载至 DDR3 做好内存准备。
+
+### 3. 为什么 STM32 启动要先取 MSP，再取 PC？
+- **答**：Cortex-M 设计了硬件自动压栈和低延迟中断响应机制。如果上电读取 PC 后、执行第一条指令前产生中断（如 NMI 或 HardFault），CPU 会立即尝试将寄存器上下文压入堆栈保存。如果栈指针未初始化，将引发系统崩溃。因此，**先确立合法堆栈（MSP）是保证后续中断安全响应的前提**。
+
+### 4. Linux 内核启动阶段，MMU 是在何时开启的？开启前后有何本质区别？
+- **答**：MMU 在内核汇编阶段 `arch/arm/kernel/head.S` 中的 `__enable_mmu` 被使能。
+- **区别**：
+  - **使能前**：CPU 指令指针和数据访问均为**物理地址**；
+  - **使能后**：CPU 访问的所有地址均为**虚拟地址**，通过页表转换机制（TLB / 页表项）映射到物理内存，从而实现了进程间独立的地址空间隔离与内存保护机制。
