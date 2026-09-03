@@ -146,7 +146,9 @@
       "reasoningSummary": "detailed",
       "environmentVariables": "",
       "environmentHash": "",
-      "installationMethodsByHost": {},
+      "installationMethodsByHost": {
+        "device:12cb56ec-db03-4b5f-9204-c174d791f5d5": "native-windows"
+      },
       "wslDistroOverridesByHost": {}
     },
     "gemini": {
