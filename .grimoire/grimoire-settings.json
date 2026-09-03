@@ -1,9 +1,9 @@
 {
   "userName": "",
   "permissionMode": "full_access",
-  "model": "antigravity:Gemini 3.8 Flash (Medium)",
+  "model": "antigravity:Gemini 3.8 Flash (High)",
   "thinkingBudget": "off",
-  "effortLevel": "default",
+  "effortLevel": "high",
   "serviceTier": "default",
   "enableAutoTitleGeneration": true,
   "titleGenerationModel": "",
@@ -224,11 +224,11 @@
   "settingsProvider": "antigravity",
   "savedProviderModel": {
     "codex": "gpt-5.5",
-    "antigravity": "antigravity:Gemini 3.8 Flash (Medium)"
+    "antigravity": "antigravity:Gemini 3.8 Flash (High)"
   },
   "savedProviderEffort": {
     "codex": "high",
-    "antigravity": "default"
+    "antigravity": "high"
   },
   "savedProviderServiceTier": {
     "codex": "default"
