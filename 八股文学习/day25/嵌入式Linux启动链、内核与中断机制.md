@@ -305,3 +305,13 @@ static int my_driver_probe(struct platform_device *pdev)
 > **答**：
 > * 中断上下文是异步触发的，借用了当前被中断进程的内核栈或独立中断栈，**没有独立的进程描述符 (`task_struct`)**。
 > * `msleep()` 或 `mutex_lock()` 获取锁失败时会调用 `schedule()` 将当前实体加入等待队列并让出 CPU。然而由于中断上下文没有 `task_struct`，操作系统调度器无法在未来将其重新唤醒并加入就绪队列，从而导致系统发生死锁或崩溃（Kernel Oops/Panic）。
+
+---
+
+## 相关笔记
+
+- [[STM32与iMX6ULL启动流程对比]] — 单片机与应用处理器启动全流程对照
+- [[Linux内核与中断]] — 内核初始化完成后接管中断与外设调度
+- [[Linux进程1]] — 挂载根文件系统（RootFS）后启动首个用户空间进程（PID 1 init）
+- [[LinuxIO]] — VFS 虚拟文件系统与设备节点挂载
+- [[八股文知识图谱]] — 嵌入式八股文知识脉络全景

@@ -72,3 +72,13 @@ sudo make install   # 将 bzImage、System.map、config 放入 /boot
 ---
 
 > **快速记忆**：上半部即时不可阻塞，下半部延迟可阻塞；Tasklet 轻量软中断、Workqueue 用 kworker 线程；内核空间特权最高、错误会崩溃；裁剪即 “只打开需要的 `CONFIG_`”。
+
+---
+
+## 相关笔记
+
+- [[嵌入式Linux启动链、内核与中断机制]] — 内核初始化阶段的中断子系统与驱动挂载
+- [[中断]] — 裸机中断与 Linux 顶半部（Top Half）/底半部（Bottom Half）演进
+- [[Linux线程]] — 工作队列（Workqueue）运行于内核线程/进程上下文，可进入睡眠
+- [[FreeRTOS任务、调度与临界区]] — Linux 中断底半部与 RTOS 任务调度的实时性权衡
+- [[八股文知识图谱]] — 嵌入式八股文知识脉络全景

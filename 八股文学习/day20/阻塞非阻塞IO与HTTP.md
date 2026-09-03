@@ -111,3 +111,13 @@ socket → bind → listen → epoll_create
 → 读取并解析 HTTP 请求 → 生成响应 → send
 → 长连接下继续等待后续请求
 ```
+
+---
+
+## 相关笔记
+
+- [[TCP、UDP与Socket编程]] — 阻塞/非阻塞模式在套接字通信中的实现
+- [[IO多路复用]] — 从同步非阻塞轮询到 I/O 多路复用 epoll 的架构演进
+- [[TCP协议详解]] — HTTP 1.1 的 Keep-Alive 与 TCP 长连接交互
+- [[LinuxIO]] — 系统调用 `read`/`write` 与非阻塞 `EAGAIN`/`EWOULDBLOCK` 标志
+- [[八股文知识图谱]] — 嵌入式八股文知识脉络全景

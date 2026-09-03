@@ -315,3 +315,13 @@ rwnd：接收窗口（Receiver Window）
 ![[TCP.png]]
 
 ![[UDP.jpg]]
+
+---
+
+## 相关笔记
+
+- [[网络编程基础]] — OSI 七层模型与 TCP/IP 体系架构
+- [[TCP、UDP与Socket编程]] — TCP 状态机在 Socket API（connect/accept/close）中的映射
+- [[阻塞非阻塞IO与HTTP]] — 基于 TCP 的 HTTP 协议与连接复用 Keep-Alive
+- [[IO多路复用]] — 高并发网络场景下大量 TCP 连接的高效监听处理
+- [[八股文知识图谱]] — 嵌入式八股文知识脉络全景
