@@ -129,7 +129,7 @@
       "customModels": "",
       "lastModel": "haiku",
       "environmentVariables": "",
-      "environmentHash": "",
+      "environmentHash": "ANTHROPIC_BASE_URL=http://127.0.0.1:15721|ANTHROPIC_DEFAULT_HAIKU_MODEL=claude-haiku-4-5|ANTHROPIC_DEFAULT_OPUS_MODEL=claude-opus-4-8[1M]|ANTHROPIC_DEFAULT_SONNET_MODEL=claude-sonnet-4-6[1M]|project=model=opus|ANTHROPIC_AUTH_TOKEN=PROXY_MANAGED|ANTHROPIC_BASE_URL=http://127.0.0.1:15721|ANTHROPIC_DEFAULT_HAIKU_MODEL=claude-haiku-4-5|ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME=deepseek-v4-flash[1m]|ANTHROPIC_DEFAULT_OPUS_MODEL=claude-opus-4-8[1M]|ANTHROPIC_DEFAULT_OPUS_MODEL_NAME=deepseek-v4-pro[1m]|ANTHROPIC_DEFAULT_SONNET_MODEL=claude-sonnet-4-6[1M]|ANTHROPIC_DEFAULT_SONNET_MODEL_NAME=deepseek-v4-flash[1m]|CLAUDE_CODE_EFFORT_LEVEL=max",
       "respectProjectSettings": true,
       "discoveredModels": [],
       "discoveredCommands": [],
@@ -137,17 +137,50 @@
       "discoveredModelsFingerprint": ""
     },
     "codex": {
-      "enabled": false,
+      "enabled": true,
       "cliPath": "",
       "cliPathsByHost": {},
       "customModels": "",
-      "discoveredModels": [],
-      "discoveredModelsFingerprint": "",
+      "discoveredModels": [
+        {
+          "description": "Reliable agentic workhorse for everyday tasks.",
+          "id": "gpt-5.6-sol",
+          "isDefault": true,
+          "label": "GPT-5.6-Sol"
+        },
+        {
+          "description": "Balanced agentic coding model for everyday work.",
+          "id": "gpt-5.6-terra",
+          "label": "GPT-5.6-Terra"
+        },
+        {
+          "description": "Fast and affordable agentic coding model.",
+          "id": "gpt-5.6-luna",
+          "label": "GPT-5.6-Luna"
+        },
+        {
+          "description": "Proven previous-generation model for coding and general work.",
+          "id": "gpt-5.5",
+          "label": "GPT-5.5"
+        },
+        {
+          "description": "Strong model for everyday coding.",
+          "id": "gpt-5.4",
+          "label": "GPT-5.4"
+        },
+        {
+          "description": "Small, fast, and cost-efficient model for simpler coding tasks.",
+          "id": "gpt-5.4-mini",
+          "label": "GPT-5.4-Mini"
+        }
+      ],
+      "discoveredModelsFingerprint": "e6449878",
       "reasoningSummary": "detailed",
       "environmentVariables": "",
       "environmentHash": "",
       "installationMethodsByHost": {
-        "device:12cb56ec-db03-4b5f-9204-c174d791f5d5": "native-windows"
+        "device:12cb56ec-db03-4b5f-9204-c174d791f5d5": "native-windows",
+        "device:1a4ec7eb-88d6-4f65-ac8a-4d39ce521416": "native-windows"
       },
       "wslDistroOverridesByHost": {}
     },
@@ -226,11 +259,13 @@
   "settingsProvider": "antigravity",
   "savedProviderModel": {
     "codex": "gpt-5.5",
-    "antigravity": "antigravity:Gemini 3.8 Flash (Medium)"
+    "antigravity": "antigravity:Gemini 3.8 Flash (Medium)",
+    "claude": "claude-haiku-4-5"
   },
   "savedProviderEffort": {
     "codex": "high",
-    "antigravity": "default"
+    "antigravity": "default",
+    "claude": "high"
   },
   "savedProviderServiceTier": {
     "codex": "default"
@@ -238,9 +273,10 @@
   "savedProviderThinkingBudget": {},
   "savedProviderPermissionMode": {
     "codex": "normal",
-    "antigravity": "full_access"
+    "antigravity": "full_access",
+    "claude": "full_access"
   },
-  "lastCustomModel": "",
+  "lastCustomModel": "claude-haiku-4-5",
   "lastSeenChangelogVersion": "1.3.1",
   "maxTabs": 5,
   "tabBarPosition": "header",
