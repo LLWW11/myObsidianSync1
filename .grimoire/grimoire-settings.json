@@ -32,7 +32,7 @@
   },
   "requireCommandOrControlEnterToSend": false,
   "advancedSectionsOpen": {},
-  "usageIndicatorsEnabled": true,
+  "usageIndicatorsEnabled": false,
   "debugLoggingEnabled": false,
   "locale": "zh-CN",
   "providerConfigs": {
