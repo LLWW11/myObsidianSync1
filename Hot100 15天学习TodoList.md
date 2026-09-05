@@ -60,7 +60,7 @@
 
 ## 今日目标
 
-- [ ] 熟悉 `vector`
+- [x] 熟悉 `vector`
 - [ ] 掌握 `unordered_map`
 - [ ] 掌握 `unordered_set`
 - [ ] 理解“空间换时间”的哈希思想
