@@ -1,7 +1,7 @@
 {
   "userName": "",
   "permissionMode": "full_access",
-  "model": "antigravity:Gemini 3.8 Flash (Medium)",
+  "model": "antigravity:Gemini 3.8 Flash (High)",
   "thinkingBudget": "off",
   "effortLevel": "default",
   "serviceTier": "default",
@@ -10,7 +10,7 @@
   "excludedTags": [],
   "excludedFolders": [],
   "mediaFolder": "",
-  "systemPrompt": "## Response style \n\n- 尽量使用普通 Markdown 文本、列表和代码块。 \n- 少使用 Mermaid。 \n- 只有当流程关系复杂、单纯文字难以说明时才使用 Mermaid。 \n- 如果可以用 ASCII 图表达，优先使用 ASCII 图。 \n- 讲解代码时优先直接引用函数名、变量名和文件路径。",
+  "systemPrompt": "## Response style \n\n- 尽量使用普通 Markdown 文本、列表和代码块。 \n- 少使用 Mermaid。 \n- 只有当流程关系复杂、单纯文字难以说明时才使用 Mermaid。 \n- 如果可以用 ASCII 图表达，优先使用 ASCII 图。 \n- 讲解代码时优先直接引用函数名、变量名和文件路径。\n\n## 用户是一个算法小白，只有一点C/C++编程知识，你在回答算法相关的类型问题时候应该用小白也能听懂的方式",
   "persistentExternalContextPaths": [],
   "contextEngine": {
     "vaultSearchEnabled": true,
@@ -259,7 +259,7 @@
   "settingsProvider": "antigravity",
   "savedProviderModel": {
     "codex": "gpt-5.5",
-    "antigravity": "antigravity:Gemini 3.8 Flash (Medium)",
+    "antigravity": "antigravity:Gemini 3.8 Flash (High)",
     "claude": "claude-haiku-4-5"
   },
   "savedProviderEffort": {
