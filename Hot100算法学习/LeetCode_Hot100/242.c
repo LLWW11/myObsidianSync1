@@ -21,8 +21,13 @@ bool isAnagram(char *s, char *t)
     for (int i = 0; i < strlen(s); i++)
         hashTable1[s[i] - 'a']++; // 例如s[i]=a,你们hashTable[0]++,即a出现的频次++；
     for (int i = 0; i < strlen(t); i++)
-        hashTable1[s[i] - 'a']--; // 再遍历另一个数组，碰到了就--；最后看是不是全0
-    return strcmp(hashTable1, hashTable2);
+        hashTable1[t[i] - 'a']--; // 再遍历另一个数组，碰到了就--；最后看是不是全0
+    for (int i = 0; i < 26; i++)
+    {
+        if (hashTable1[i] != 0)
+            return false;
+    }
+    return true;
 }
 
 int main(int argc, char const *argv[])
