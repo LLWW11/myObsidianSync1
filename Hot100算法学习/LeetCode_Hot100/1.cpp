@@ -32,7 +32,7 @@ public:
         std::unordered_map<int, int> map;
         for (int i = 0; i < nums.size(); i++)
         {
-            auto iter = map.find(target - nums[i]);
+            auto iter = map.find(target - nums[i]); // 一开始是空的，肯定要将其插入map
             if (iter != map.end())
                 return {iter->second, i};
             map.insert(pair<int, int>(nums[i], i));
