@@ -29,7 +29,7 @@ class Solution
 public:
     vector<int> twoSum(vector<int> &nums, int target)
     {
-        std::unordered_map<int, int> map;
+        std::unordered_map<int, int> map; // 第一个int表示nums[i]，第二个表示索引 i
         for (int i = 0; i < nums.size(); i++)
         {
             auto iter = map.find(target - nums[i]); // 一开始是空的，肯定要将其插入map
