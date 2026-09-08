@@ -229,25 +229,25 @@ Cortex-M 的 NVIC 允许将中断优先级拆分为两个层级：
        │ (硬件中断到来: 如 USART 接收完成)
        │ ── 硬件自动将 R0~R3, R12, LR, PC, xPSR 压入 Task A 的栈 (PSP)
        ▼
- ┌─ [USART_IRQHandler] (优先级 6, Handler 模式, 使用 MSP) ──────────────────┐
- │  1. xQueueSendFromISR(q, data, &xHigherPriorityTaskWoken);               │
+ ┌─ [USART_IRQHandler] (优先级 6, Handler 模式, 使用 MSP) ────────────────────────────┐
+ │  1. xQueueSendFromISR(q, data, &xHigherPriorityTaskWoken);                       │
  │     └─ 唤醒了 Task B (优先级 3, 高于 Task A) ──▶ xHigherPriorityTaskWoken = pdTRUE │
- │  2. portYIELD_FROM_ISR(xHigherPriorityTaskWoken);                        │
- │     └─ 检测到 pdTRUE，向 SCB->ICSR 写位，挂起最低优先级的 PendSV 中断     │
- └──────────────────────────────────────────────────────────────────────────┘
+ │  2. portYIELD_FROM_ISR(xHigherPriorityTaskWoken);                                │
+ │     └─ 检测到 pdTRUE，向 SCB->ICSR 写位，挂起最低优先级的 PendSV 中断                  │
+ └──────────────────────────────────────────────────────────────────────────────────┘
        │
        │ (USART 中断服务函数执行完毕，准备退栈)
        ▼
  [检查是否有其他更高优先级硬件中断处于挂起态？] ── 否 ──▶
        │
        ▼ (所有硬件中断执行完毕，CPU 响应优先级最低的 PendSV)
- ┌─ [PendSV_Handler] (优先级 15, Handler 模式, 使用 MSP) ───────────────────┐
- │  1. 手动将 Task A 的 R4~R11 寄存器压入 Task A 的栈 (PSP)                   │
- │  2. 将当前的 PSP 栈顶保存到 Task A 的 TCB->pxTopOfStack                   │
- │  3. 调用 vTaskSwitchContext() 选出最高就绪任务 (Task B)                   │
- │  4. 从 Task B 的 TCB->pxTopOfStack 恢复栈顶指针到 PSP                     │
- │  5. 手动从 Task B 的栈中弹出 R4~R11 寄存器                                │
- │  6. 执行异常返回指令 (BX LR，EXC_RETURN: 0xFFFFFFFD)                       │
+ ┌─ [PendSV_Handler] (优先级 15, Handler 模式, 使用 MSP) ─────────────────────┐
+ │  1. 手动将 Task A 的 R4~R11 寄存器压入 Task A 的栈 (PSP)                    │
+ │  2. 将当前的 PSP 栈顶保存到 Task A 的 TCB->pxTopOfStack                     │
+ │  3. 调用 vTaskSwitchContext() 选出最高就绪任务 (Task B)                     │
+ │  4. 从 Task B 的 TCB->pxTopOfStack 恢复栈顶指针到 PSP                       │
+ │  5. 手动从 Task B 的栈中弹出 R4~R11 寄存器                                   │
+ │  6. 执行异常返回指令 (BX LR，EXC_RETURN: 0xFFFFFFFD)                        │
  └──────────────────────────────────────────────────────────────────────────┘
        │
        │ ── 硬件自动从 Task B 的 PSP 栈中恢复 R0~R3, R12, LR, PC, xPSR
