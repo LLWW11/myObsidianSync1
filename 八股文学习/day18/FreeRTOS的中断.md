@@ -67,7 +67,7 @@ Cortex-M 的 NVIC 允许将中断优先级拆分为两个层级：
 ```
   Bit:   [7]   [6]   [5]   [4]   [3]   [2]   [1]   [0]
        ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐
-       │     有效的 4 位优先级     │ 0(硬件未实现，固定读出为0) │
+       │     有效的 4 位优先级      │ 0(硬件未实现，固定读出为0)  │
        └─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘
 ```
 
@@ -158,12 +158,15 @@ Cortex-M 的 NVIC 允许将中断优先级拆分为两个层级：
 所有能够在中断中调用的 FreeRTOS API 均带有 `FromISR` 后缀，如 `xQueueSendFromISR()`、`xSemaphoreGiveFromISR()`、`vTaskNotifyGiveFromISR()` 等。
 
 ### 1. 普通 API 与 `FromISR` API 的三大本质差异
+| 对比项          | 普通 API           | FromISR API                                                  |
+| ------------ | ---------------- | ------------------------------------------------------------ |
+| 运行环境         | 任务上下文            | 中断上下文                                                        |
+| 是否使用临界区（关中断） | 使用               | 不使用，用极短的状态保护代替                                               |
+| 是否可以阻塞       | 可以（带 timeout 参数） | 禁止阻塞，无 timeout                                               |
+| 唤醒高优先级任务后    | 立即调度切换           | 只设置 `xHigherPriorityTaskWoken`，由你决定何时 `portYIELD_FROM_ISR()` |
+| 链表操作         | 完整、立即            | 精简版（有些更新推迟到 PendSV / 任务层）                                    |
+| 典型函数         | `xQueueSend()`   | `xQueueSendFromISR()`                                        |
 
-| 对比维度 | 普通任务 API（如 `xQueueSend`） | 中断 API（如 `xQueueSendFromISR`） |
-|---|---|---|
-| **阻塞等待参数** | 支持 `xTicksToWait`，队列满时可进入阻塞态挂起 | **无超时参数**，只非阻塞尝试一次，队列满立即返回 `errQUEUE_FULL` |
-| **临界区实现** | `taskENTER_CRITICAL()`（递增嵌套计数器 `uxCriticalNesting`） | `taskENTER_CRITICAL_FROM_ISR()`（读取并返回旧 BASEPRI，写入新 BASEPRI，无嵌套计数器） |
-| **任务切换时机** | 若唤醒了更高优先级任务，**函数内部立即主动触发上下文切换** | **绝不主动触发切换**，仅通过出参记录标记，交由用户在退出 ISR 前统一决定 |
 
 ### 2. 核心出参参数：`BaseType_t *pxHigherPriorityTaskWoken`
 - **定义与作用**：该参数是一个出参指针。调用前通常初始化为 `pdFALSE`。
