@@ -113,14 +113,14 @@ writeBytes(header);
 每帧做四件事：
 
 ```cpp
-encodeJpeg(frame, &jpeg);                    // 编码成 JPEG
+encodeJpeg(frame, &jpeg);                     // 编码成 JPEG
 m_index.append({m_chunkOffset, jpeg.size()}); // 记录索引（先存内存）
-putFourcc(chunkHeader, "00dc");              // chunk 四字符码
-putLe32(chunkHeader + 4, jpeg.size());       // chunk 长度
-writeBytes(chunkHeader, 8);                  // 写 chunk 头
-writeBytes(jpeg.constData(), jpeg.size());   // 写 JPEG 数据
-if (jpeg.size() & 1) writeBytes(&pad, 1);    // RIFF 规定：奇数字节补 1 字节对齐
-m_chunkOffset += 8 + size;                   // 维护相对 movi 起点的偏移
+putFourcc(chunkHeader, "00dc");               // chunk 四字符码
+putLe32(chunkHeader + 4, jpeg.size());        // chunk 长度
+writeBytes(chunkHeader, 8);                   // 写 chunk 头
+writeBytes(jpeg.constData(), jpeg.size());    // 写 JPEG 数据
+if (jpeg.size() & 1) writeBytes(&pad, 1);     // RIFF 规定：奇数字节补 1 字节对齐
+m_chunkOffset += 8 + size;                    // 维护相对 movi 起点的偏移
 ```
 
 注意**失败回滚**：写盘失败时 `m_index.removeLast()`，保证内存索引和文件内容一致。此时数据以 `fwrite` 进入 C 库缓冲/Page Cache，还没真正落物理盘。
