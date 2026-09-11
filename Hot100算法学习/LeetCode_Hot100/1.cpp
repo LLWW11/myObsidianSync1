@@ -48,6 +48,6 @@ int main(int argc, char const *argv[])
     vector<int> res;
     res = Solution::twoSum(nums, target);
     for (auto i : res)
-        cout << i;
+        cout << i << " ";
     return 0;
 }
