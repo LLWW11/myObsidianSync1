@@ -27,7 +27,7 @@ using namespace std;
 class Solution
 {
 public:
-    vector<int> twoSum(vector<int> &nums, int target)
+    static vector<int> twoSum(vector<int> &nums, int target)
     {
         std::unordered_map<int, int> map; // 第一个int表示nums[i]，第二个表示索引 i
         for (int i = 0; i < nums.size(); i++)
@@ -40,3 +40,14 @@ public:
         return {};
     }
 };
+
+int main(int argc, char const *argv[])
+{
+    vector<int> nums = {2, 7, 11, 15};
+    int target = 9;
+    vector<int> res;
+    res = Solution::twoSum(nums, target);
+    for (auto i : res)
+        cout << i;
+    return 0;
+}
