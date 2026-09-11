@@ -19,29 +19,40 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <unordered_set>
 using namespace std;
 class Solution
 {
 public:
-    static vector<int> intersection(vector<int> &nums1, vector<int> &nums2)
-    {
-        vector<int> hashTable1(1001, 0);
-        vector<int> res;
-        for (int i = 0; i < nums1.size(); i++)
-            hashTable1[nums1[i]] = 1; // 先标记nums1中出现了哪些数字
-        for (int i = 0; i < nums2.size(); i++)
+    /*
+        static vector<int> intersection(vector<int> &nums1, vector<int> &nums2)
         {
-            if (hashTable1[nums2[i]] == 1)
-                hashTable1[nums2[i]]++; // 在用另一种方法标记nums2中出现了哪些数
-        } // 这样子直接返回hashTable的所有下标>1的数
-        for (int i = 0; i < 1001; i++)
-        {
-            if (hashTable1[i] > 1)
-                res.push_back(i);
+            vector<int> hashTable1(1001, 0);
+            vector<int> res;
+            for (int i = 0; i < nums1.size(); i++)
+                hashTable1[nums1[i]] = 1; // 先标记nums1中出现了哪些数字
+            for (int i = 0; i < nums2.size(); i++)
+            {
+                if (hashTable1[nums2[i]] == 1)
+                    hashTable1[nums2[i]]++; // 在用另一种方法标记nums2中出现了哪些数
+            } // 这样子直接返回hashTable的所有下标>1的数
+            for (int i = 0; i < 1001; i++)
+            {
+                if (hashTable1[i] > 1)
+                    res.push_back(i);
+            }
+            return res;
         }
-        return res;
-    }
+            */
+    static vector<int> intersection(vector<int> &nums1, vector<int> &nums2) {
+
+    };
 };
+
+// class Solution
+// {
+//     ;
+// }
 
 int main(int argc, char const *argv[])
 {
