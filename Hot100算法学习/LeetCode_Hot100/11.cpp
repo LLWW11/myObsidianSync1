@@ -20,11 +20,24 @@ class Solution
 public:
     static int maxArea(vector<int> &height)
     {
+        int area = 0;
+        int r = height.size() - 1;
+        int l = 0;
+        while (l < r)
+        {
+            area = (area > (r - l) * min(height[r], height[l])) ? area : (r - l) * min(height[r], height[l]);
+            if (height[l] < height[r])
+                l++;
+            else
+                r--;
+        }
+        return area;
     }
 };
 
 int main(int argc, char const *argv[])
 {
-    vector<int> nums = {1, 8, 6, 2, 5, 4, 8, 3, 7};
+    vector<int> height = {1, 8, 6, 2, 5, 4, 8, 3, 7};
+    cout << Solution::maxArea(height) << endl;
     return 0;
 }
