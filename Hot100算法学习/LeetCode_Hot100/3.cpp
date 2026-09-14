@@ -30,26 +30,20 @@ class Solution
 public:
     static int lengthOfLongestSubstring(string s)
     {
-        int currLen = 1;
         int maxLen = 0;
         int fast = 0;
         int slow = 0;
-        unordered_map<int, char> mymap;
-        mymap.clear();
-        while (fast < s.size() - 1)
+        unordered_map<char, int> mymap;
+        if (s.empty())
+            return 0;
+        while (fast < s.size())
         {
-            if (mymap.find(s[fast]) == mymap.end())
-            {
-                currLen++;
-                mymap.insert({fast, s[fast]});
-            }
-            else
-            {
-                maxLen = (maxLen > currLen) ? maxLen : currLen;
-                currLen = 1;
-                slow = (mymap.find(s[fast]))->second + 1;
-                mymap.clear();
-            }
+            char c = s[fast];
+            if (mymap.find(c) != mymap.end()) // 如果出现过
+                slow = mymap[c] + 1;
+            mymap[c] = fast;
+            int currLen = fast - slow + 1;
+            maxLen = (maxLen > currLen) ? maxLen : currLen;
             fast++;
         }
         return maxLen;
