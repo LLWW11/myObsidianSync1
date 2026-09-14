@@ -32,42 +32,67 @@ class Solution
 public:
     static vector<int> findAnagrams(string s, string p)
     {
-        unordered_map<char, int> mymap;
+
+        // unordered_map<char, int> mymap;
+        // vector<int> res;
+        // int i = 0;
+        // for (int u = 0; u < p.size(); u++)
+        //     mymap.insert(p[u]); // 先全部加入set中
+        // while (i < s.size())
+        // {
+        //     char c = s[i];
+        //     if (mymap.find(c) != mymap.end()) // 找到
+        //     {
+        //         ;
+        //     }
+        //     i++;
+        // }
+
+        /*暴力解法
+        vector<int> res;
+        vector<int> p_Set(26, 0); // 题目只有小写字母
+        vector<int> s_Set(26, 0);
+        if (s.size() < p.size())
+            return res;
+        for (int i = 0; i < p.size(); i++)
+            p_Set[p[i] - 'a']++; // p_Set不变
+        for (int j = 0; j <= s.size() - p.size(); j++)
+        {
+            s_Set.assign(26, 0);
+            for (int i = 0; i < p.size(); i++)
+                s_Set[s[j + i] - 'a']++;
+            if (s_Set == p_Set)
+                res.push_back(j);
+        }
+        return res;
+
+        */
+
+        /*滑动窗口
+         */
+
+        vector<int> s_Set(26, 0);
+        vector<int> p_Set(26, 0);
         vector<int> res;
         int i = 0;
         for (int u = 0; u < p.size(); u++)
-            mymap.insert(p[u]); // 先全部加入set中
+            p_Set[p[u] - 'a']++;
         while (i < s.size())
         {
-            char c = s[i];
-            if (mymap.find(c) != mymap.end()) // 找到
+            s_Set[s[i] - 'a']++;
+            if (s_Set[s[i] - 'a'] != p_Set[s[i] - 'a'])
             {
                 ;
             }
-
-            i++;
         }
-        // vector<int> res;
-        // int relen = 0;
-        // int mySet[26]; // 题目只有小写字母
-        // for (int i = 0; i < p.size(); i++)
-        //     mySet[p[i] - 'a']++;
-        // for (int j = 0; j < s.size(); j++)
-        // {
-        //     for (int k = 0; k < p.size(); k++)
-        //         mySet[s[k] - 'a']--;
-        //     for (int l = 0; l < 26; l++)
-        //         if (mySet[l] != 0)
-        //             break;
-        //     res.push_back(j);
-        // }
-        // return res;
     }
 };
 int main(int argc, char const *argv[])
 {
-    string s = "cbaebabacd";
+    string s = "ecbaebabacd";
     string p = "abc";
+    // string s = "abab";
+    // string p = "ab";
     vector<int> res;
     res = Solution::findAnagrams(s, p);
     for (int i = 0; i < res.size(); i++)
