@@ -21,7 +21,8 @@
 
 #include <iostream>
 #include <string>
-
+#include <unordered_set>
+#include <unordered_map>
 using namespace std;
 
 class Solution
@@ -31,17 +32,23 @@ public:
     {
         int currLen = 1;
         int maxLen = 0;
-        int fast = 1;
+        int fast = 0;
         int slow = 0;
+        unordered_map<int, char> mymap;
+        mymap.clear();
         while (fast < s.size() - 1)
         {
-            if (s[slow] != s[fast] && s[fast] != s[fast + 1])
+            if (mymap.find(s[fast]) == mymap.end())
+            {
                 currLen++;
+                mymap.insert({fast, s[fast]});
+            }
             else
             {
                 maxLen = (maxLen > currLen) ? maxLen : currLen;
-                currLen = 0;
-                slow = fast;
+                currLen = 1;
+                slow = (mymap.find(s[fast]))->second + 1;
+                mymap.clear();
             }
             fast++;
         }
@@ -51,8 +58,10 @@ public:
 
 int main(int argc, char const *argv[])
 {
-    string s = "pwwkew";
-    int maxLen = Solution::lengthOfLongestSubstring(s);
+    string s = "pwAsqwkew";
+    // string s = "abcabcbb";
+    int maxLen = -1;
+    maxLen = Solution::lengthOfLongestSubstring(s);
     cout << maxLen << endl;
     return 0;
 }
