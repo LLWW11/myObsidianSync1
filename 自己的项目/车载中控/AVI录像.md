@@ -15,7 +15,7 @@ V4L2 采集 30FPS RGB565  ──►  QMutex + QWaitCondition  ──►  每2帧
 - **FrameStore**（`framestore.cpp`）：不是队列，而是**只保留最新一帧**的交换区。`publish()` 里 `++m_generation` 加版本号并 `wakeAll()`；`waitForNewFrame(previousGeneration, timeout, &frame)` 在版本号没变时阻塞等待。这样做的意义：**录像线程编码慢了就自然丢帧，绝不会反过来阻塞采集**，预览和推流也共享同一份数据。
 - **录像线程**（`avirecorderworker.cpp`）：独立的 `QThread`，从交换区取帧做降采样、编码、写盘。
 
-## 二、录像线程主循环（降帧取样）
+## 二、录像线程主循环
 
 `AviRecorderWorker::run()`（avirecorderworker.cpp:50-104）：
 
