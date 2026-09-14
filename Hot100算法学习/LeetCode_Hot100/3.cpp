@@ -34,23 +34,32 @@ public:
         int maxLen = 0;
         int fast = 0;
         int slow = 0;
+        int currLen = 0;
+        if (s.size() == 0 || s.size() == 1)
+            return s.size();
         while (fast < s.size())
         {
             char c = s[fast];
-            if (mymap.find(c) != mymap.end()) // 找到了
+            if (mymap.find(c) != mymap.end() && mymap[c] >= slow) // 找到且找到的这个位置比当前slow靠后
             {
-                int currlen = fast - slow + 1;
-                slow = mymap.find(c) + 1;
+                slow = (mymap.find(c))->second + 1;
             }
+            currLen = fast - slow + 1;
+            mymap[c] = fast;
+            maxLen = (maxLen > currLen) ? maxLen : currLen;
             fast++;
         }
+        return maxLen;
     }
 };
 
 int main(int argc, char const *argv[])
 {
-    string s = "ccbbcc";
+    // string s = "ccbbcc";
     // string s = "abcabcbb";
+    // string s = "AqswRqawBA";
+    string s = "mqabc";
+
     int maxLen = -1;
     maxLen = Solution::lengthOfLongestSubstring(s);
     cout << maxLen << endl;
