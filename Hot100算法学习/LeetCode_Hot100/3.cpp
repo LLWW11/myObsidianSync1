@@ -30,29 +30,26 @@ class Solution
 public:
     static int lengthOfLongestSubstring(string s)
     {
+        unordered_map<char, int> mymap;
         int maxLen = 0;
         int fast = 0;
         int slow = 0;
-        unordered_map<char, int> mymap;
-        if (s.empty())
-            return 0;
         while (fast < s.size())
         {
             char c = s[fast];
-            if (mymap.find(c) != mymap.end()) // 如果出现过
-                slow = mymap[c] + 1;
-            mymap[c] = fast;
-            int currLen = fast - slow + 1;
-            maxLen = (maxLen > currLen) ? maxLen : currLen;
+            if (mymap.find(c) != mymap.end()) // 找到了
+            {
+                int currlen = fast - slow + 1;
+                slow = mymap.find(c) + 1;
+            }
             fast++;
         }
-        return maxLen;
     }
 };
 
 int main(int argc, char const *argv[])
 {
-    string s = "pwAsqwkew";
+    string s = "ccbbcc";
     // string s = "abcabcbb";
     int maxLen = -1;
     maxLen = Solution::lengthOfLongestSubstring(s);
