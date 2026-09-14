@@ -30,11 +30,27 @@ class Solution
 public:
     static vector<vector<string>> groupAnagrams(vector<string> &strs)
     {
-        unordered_map<string, string> mymap;
+        unordered_map<string, int> mymap;
+        vector<int> Sstr(26, 0);
+        vector<int> Pstr(26, 0);
+        vector<string> tmp;
+        vector<vector<string>> res;
         for (int i = 0; i < strs.size(); i++)
         {
-            ;
+            for (int j = 0; j < strs[i].size(); j++)
+                Pstr[strs[i][j] - 'a']++; //"eat"的哈希数组
+            for (int k = i; k < strs.size(); k++)
+            {
+                for (int j = 0; j < strs[k].size(); j++)
+                    Sstr[strs[k][j] - 'a']++; //"eat"的哈希数组 改
+                if (Sstr == Pstr)
+                    tmp.push_back(strs[k]);
+                else
+                    Sstr.assign(26, 0);
+            }
+            res.push_back(tmp);
         }
+        return res;
     }
 };
 
@@ -44,5 +60,13 @@ int main(int argc, char const *argv[])
     vector<string> strs = {"eat", "tea", "tan", "ate", "nat", "bat"};
     vector<vector<string>> res;
     res = Solution::groupAnagrams(strs);
+    for (const auto &row : res)
+    {
+        for (const auto &s : row)
+        {
+            cout << s << " ";
+        }
+        cout << '\n';
+    }
     return 0;
 }
