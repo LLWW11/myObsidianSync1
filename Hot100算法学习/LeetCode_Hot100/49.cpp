@@ -24,32 +24,61 @@ strs 中没有字符串可以通过重新排列来形成 "bat"。
 #include <string>
 #include <vector>
 #include <unordered_map>
+#include <algorithm>
 using namespace std;
 class Solution
 {
 public:
+    /*暴力解法，力扣超时了
+
     static vector<vector<string>> groupAnagrams(vector<string> &strs)
     {
         unordered_map<string, int> mymap;
         vector<int> Sstr(26, 0);
-        vector<int> Pstr(26, 0);
-        vector<string> tmp;
         vector<vector<string>> res;
+        vector<vector<int>> isUsed;
         for (int i = 0; i < strs.size(); i++)
         {
+            vector<int> Pstr(26, 0);
+            vector<string> tmp;
             for (int j = 0; j < strs[i].size(); j++)
                 Pstr[strs[i][j] - 'a']++; //"eat"的哈希数组
+            auto it = std::find(isUsed.begin(), isUsed.end(), Pstr);
+            if (it != isUsed.end()) // 如果被用过就跳过
+                continue;
+            else
+                isUsed.push_back(Pstr); // 如果没有就加入集合表示被用过
+
             for (int k = i; k < strs.size(); k++)
             {
-                for (int j = 0; j < strs[k].size(); j++)
-                    Sstr[strs[k][j] - 'a']++; //"eat"的哈希数组 改
+                Sstr.assign(26, 0);
+                for (int l = 0; l < strs[k].size(); l++)
+                    Sstr[strs[k][l] - 'a']++; //"eat"的哈希数组 改
+
                 if (Sstr == Pstr)
                     tmp.push_back(strs[k]);
-                else
-                    Sstr.assign(26, 0);
             }
             res.push_back(tmp);
         }
+        return res;
+    }
+     */
+
+    /*    */
+
+    static vector<vector<string>> groupAnagrams(vector<string> &strs)
+    {
+
+        unordered_map<string, vector<string>> mymap;
+        vector<vector<string>> res;
+        for (auto s : strs)
+        {
+            string key = s;
+            std::sort(key.begin(), key.end());
+            mymap[key].push_back(s);
+        }
+        for (auto &pair : mymap)
+            res.push_back(pair.second);
         return res;
     }
 };
