@@ -33,20 +33,20 @@ public:
     static vector<int> findAnagrams(string s, string p)
     {
 
-        // unordered_map<char, int> mymap;
-        // vector<int> res;
-        // int i = 0;
-        // for (int u = 0; u < p.size(); u++)
-        //     mymap.insert(p[u]); // 先全部加入set中
-        // while (i < s.size())
-        // {
-        //     char c = s[i];
-        //     if (mymap.find(c) != mymap.end()) // 找到
-        //     {
-        //         ;
-        //     }
-        //     i++;
-        // }
+        unordered_map<char, int> mymap;
+        vector<int> res;
+        int i = 0;
+        for (int u = 0; u < p.size(); u++)
+            mymap.insert(p[u]); // 先全部加入set中
+        while (i < s.size())
+        {
+            char c = s[i];
+            if (mymap.find(c) != mymap.end()) // 找到
+            {
+                ;
+            }
+            i++;
+        }
 
         /*暴力解法
         vector<int> res;
@@ -69,22 +69,33 @@ public:
         */
 
         /*滑动窗口
-         */
 
         vector<int> s_Set(26, 0);
         vector<int> p_Set(26, 0);
         vector<int> res;
-        int i = 0;
+        int r = 0;
+        int l = 0;
+        if (s.size() < p.size())
+            return res;
         for (int u = 0; u < p.size(); u++)
-            p_Set[p[u] - 'a']++;
-        while (i < s.size())
+            p_Set[p[u] - 'a']++; // p_Set不变了
+        while (r < s.size())
         {
-            s_Set[s[i] - 'a']++;
-            if (s_Set[s[i] - 'a'] != p_Set[s[i] - 'a'])
+            s_Set[s[r] - 'a']++; // 窗口右边界一个一个纳入元素
+            if ((r - l + 1) > p.size())
             {
-                ;
+                s_Set[s[l] - 'a']--;
+                l++;
             }
+            if ((r - l + 1) == p.size())
+            {
+                if (p_Set == s_Set)
+                    res.push_back(l);
+            }
+            r++;
         }
+        return res;
+         */
     }
 };
 int main(int argc, char const *argv[])
