@@ -32,12 +32,14 @@ class Solution
 public:
     static vector<int> findAnagrams(string s, string p)
     {
-
+        /* map版滑动窗口*/
         unordered_map<char, int> mymap;
         vector<int> res;
         int i = 0;
+        if (s.size() < p.size())
+            return res;
         for (int u = 0; u < p.size(); u++)
-            mymap.insert(p[u]); // 先全部加入set中
+            mymap.insert({p[u], u}); // 先全部加入 map 中
         while (i < s.size())
         {
             char c = s[i];
@@ -68,7 +70,7 @@ public:
 
         */
 
-        /*滑动窗口
+        /*滑动窗口vector版本
 
         vector<int> s_Set(26, 0);
         vector<int> p_Set(26, 0);
