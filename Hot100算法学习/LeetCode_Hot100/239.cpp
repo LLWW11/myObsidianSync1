@@ -26,18 +26,44 @@
  */
 #include <iostream>
 #include <vector>
-#include <unordered_map>
+#include <queue>
 using namespace std;
 class Solution
 {
 public:
     static vector<int> maxSlidingWindow(vector<int> &nums, int k)
     {
+        /*直接法：超时
         vector<int> res(nums.size() - k + 1, 0);
         for (int i = 0; i < res.size(); i++)
         {
-            ;
+            int max = nums[i];
+            for (int j = 0; j < k; j++)
+                max = (max > nums[i + j]) ? max : nums[i + j];
+            res[i] = max;
         }
+        return res;
+        */
+
+        /* 双端队列 */
+        vector<int> res(nums.size() - k + 1, 0);
+        deque<int> dq;
+        int max = nums[0];
+        int j = 0;
+        for (int i = 0; i < nums.size(); i++)
+        {
+            while (i < k)
+            {
+                dq.push_back(nums[i]);
+                max = (nums[i] > max) ? nums[i] : max;
+                i++; // 先排个队列再说
+            }
+            res[j++] = max;
+            dq.push_back(nums[i]);
+            dq.pop_front();
+            max = (nums[i] > max) ? nums[i] : max;
+        }
+        return res;
     }
 };
 int main(int argc, char const *argv[])
@@ -47,6 +73,6 @@ int main(int argc, char const *argv[])
     vector<int> res;
     res = Solution::maxSlidingWindow(nums, k);
     for (auto x : res)
-        cout << x << "";
+        cout << x << " ";
     return 0;
 }
