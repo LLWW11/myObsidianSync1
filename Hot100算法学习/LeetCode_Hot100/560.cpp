@@ -40,6 +40,19 @@ public:
         */
 
         /*法二： */
+        unordered_map<int, int> mp; //<前缀和, 出现次数>>
+        mp[0] = 1;
+        int preSum = 0;
+        int cnt = 0;
+        int l = 0, r = 0;
+        for (r = 0; r < nums.size(); r++)
+        {
+            preSum += nums[r]; // 计算前r个的和
+            if (mp.find(preSum - k) != mp.end())
+                cnt += mp[preSum - k];
+            mp[preSum]++; // 然后这个前r个的和的结果出现的次数++
+        }
+        return cnt;
     }
 };
 

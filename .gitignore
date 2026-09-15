@@ -12,7 +12,8 @@
 /.claudian/
 /.claude/
 /.Codex/
-/.codex/
+*/.codex/
+*/.Codex/
 /.agents/
 /.obsidian
 # ==========================================
