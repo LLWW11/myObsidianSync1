@@ -45,23 +45,20 @@ public:
         return res;
         */
 
-        /* 双端队列 */
+        /* 双端队列
+        在单调队列中，deque 建议保存元素的下标：
+        维持单调性：每次新加入元素时，从队尾弹出所有小于等于当前值的元素（因为它们不可能再成为后续窗口的最大值）。
+        判断过期：队首下标如果已经不在当前窗口范围（dq.front() <= i - k），从队头弹出。
+        此时队头元素对应的数值永远是当前窗口的最大值。 */
+
         vector<int> res;
         deque<int> dq;
-        int max = nums[0];
-        int j = 0;
         for (int i = 0; i < nums.size(); i++)
         {
-            while (i < k)
-            {
-                dq.push_back(nums[i]);
-                max = (nums[i] > max) ? nums[i] : max;
-                i++; // 先排个队列再说
-            }
-            res[j++] = max;
-            dq.push_back(nums[i]);
-            dq.pop_front();
-            max = (nums[i] > max) ? nums[i] : max;
+            while (!dq.empty() && dq.front() <= i - k)
+                dq.pop_front();
+            while (!dq.empty() && nums[dq.back()] <= nums[i])
+                dq.pop_back();
         }
         return res;
     }
