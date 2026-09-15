@@ -74,8 +74,8 @@ FreeRTOS 将系统中的中断划分为两个阵营：
 在 FreeRTOS 中，将 API 严格拆分为普通 API（如 `xQueueSend()`）和 FromISR API（如 `xQueueSendFromISR()`），核心原因在于**任务上下文与中断上下文在执行实体、硬件栈和调度规则上存在本质区别**。
 
 ### 1. 中断上下文没有独立 TCB，绝对禁止阻塞（No Blocking）
-- **任务上下文**：每个任务都有独立的任务控制块（TCB）与专用栈（PSP）。当普通 API 遇到资源不可用（如队列满、信号量为空）时，可以传入超时参数 `xTicksToWait`，内核将该任务挂入延时列表并出让 CPU。
-- **中断上下文**：**中断服务程序（ISR）没有 TCB**，借用的是全局主栈（MSP）。如果 ISR 发生阻塞或休眠，内核没有实体可以挂起，也没有上下文可供保存和恢复，**会导致系统直接崩溃或触发硬件异常（HardFault）**。
+- **任务上下文**：每个任务都有独立的TCB与专用栈PSP。当普通 API 遇到资源不可用（如队列满、信号量为空）时，可以传入超时参数 `xTicksToWait`，内核将该任务挂入延时列表并出让 CPU。
+- **中断上下文**：**ISR没有 TCB**，借用的是全局主栈MSP。如果 ISR 发生阻塞或休眠，内核没有实体可以挂起，也没有上下文可供保存和恢复，**会导致系统直接崩溃或触发硬件异常（HardFault）**。
 - **设计推论**：所有 `FromISR` API 必须剔除阻塞等待逻辑，遇资源不可用时必须立即返回失败（如 `pdFAIL` 或 `errQUEUE_FULL`）。
 
 ### 2. 保证中断嵌套安全与延迟调度（避免中断栈帧错乱）
@@ -143,7 +143,7 @@ void USART1_IRQHandler(void)
 
 ### 2. PendSV 的协作机制
 - FreeRTOS 将 **PendSV 的异常优先级配置为最低**。
-- 当 `portYIELD_FROM_ISR()` 检测到 `xHigherPriorityTaskWoken == pdTRUE` 时，会挂起（Pending）PendSV 异常。
+- 当 `portYIELD_FROM_ISR()` 检测到 `xHigherPriorityTaskWoken == pdTRUE` 时，会挂起PendSV 异常。
 - 只要还有任何硬件中断在执行，最低优先级的 PendSV 就不会被响应；只有当所有硬件中断全部执行完毕退栈后，系统才会响应挂起的 PendSV 执行任务切换。
 
 ### 3. 上下文切换时序流程（ASCII 时序）
@@ -152,26 +152,24 @@ void USART1_IRQHandler(void)
 时间轴 ─────────────────────────────────────────────────────────────────────────▶
  
 [Task A (优先级 1)] 正在运行 (使用 PSP)
-       │
        │ (硬件中断到来: 如串口接收完成)
        ▼
- ┌─ [USART_IRQHandler] (中断上下文, 使用 MSP) ──────────────────────────────────────┐
- │  1. xQueueSendFromISR(..., &xHigherPriorityTaskWoken);                         │
- │     └─ 唤醒了 Task B (优先级 3) ──▶ xHigherPriorityTaskWoken = pdTRUE           │
- │  2. portYIELD_FROM_ISR(xHigherPriorityTaskWoken);                              │
- │     └─ 检测到 pdTRUE，悬起最低优先级的 PendSV 调度异常                                │
- └────────────────────────────────────────────────────────────────────────────────┘
-       │
+ ┌─ [USART_IRQHandler] (中断上下文, 使用 MSP) ────────────────────────────┐
+ │  1. xQueueSendFromISR(..., &xHigherPriorityTaskWoken);               │
+ │     └─ 唤醒了 Task B (优先级 3) ──▶ xHigherPriorityTaskWoken = pdTRUE │
+ │  2. portYIELD_FROM_ISR(xHigherPriorityTaskWoken);                    │
+ │     └─ 检测到 pdTRUE，悬起最低优先级的 PendSV 调度异常                    │
+ └──────────────────────────────────────────────────────────────────────┘
        │ (USART 中断执行完毕，退出退栈)
        ▼
  [检查是否还有其他硬件中断执行？] ── 否 ──▶
        │
        ▼ (所有硬件中断执行完毕，响应最低优先级的 PendSV)
- ┌─ [PendSV_Handler] (最低优先级, 执行任务上下文切换) ─────────────────────────────────┐
- │  1. 保存 Task A 的寄存器现场到 Task A 的栈                                       │
- │  2. 调用 vTaskSwitchContext() 选出就绪的最高优先级任务 (Task B)                    │
- │  3. 恢复 Task B 的寄存器现场                                                    │
- └────────────────────────────────────────────────────────────────────────────────┘
+ ┌─ [PendSV_Handler] (最低优先级, 执行任务上下文切换) ───────────────┐
+ │  1. 保存 Task A 的寄存器现场到 Task A 的栈                       │
+ │  2. 调用 vTaskSwitchContext() 选出就绪的最高优先级任务 (Task B)   │
+ │  3. 恢复 Task B 的寄存器现场                                    │
+ └──────────────────────────────────────────────────────────────┘
        │
        ▼ (异常返回)
  [Task B (优先级 3)] 立即抢占运行！
