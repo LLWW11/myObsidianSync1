@@ -39,17 +39,16 @@ public:
         int r = 0;
         int res = nums.size() + 1;
         int windowSum = 0;
-        while (l < nums.size())
+        while (r < nums.size())
         {
             // r++; // windowSum一定是单调递增的
             windowSum += nums[r];
-            if (windowSum > target)
+            while (windowSum >= target)
             {
+                res = ((r - l + 1) > res) ? res : (r - l + 1);
                 windowSum -= nums[l]; // 扣掉l端点的值
                 l++;
             }
-            if (windowSum == target)
-                res = ((r - l + 1) > res) ? res : (r - l + 1);
             r++;
         }
         return (res == nums.size() + 1) ? 0 : res;
