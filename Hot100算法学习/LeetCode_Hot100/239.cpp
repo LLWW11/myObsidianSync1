@@ -46,7 +46,7 @@ public:
         */
 
         /* 双端队列 */
-        vector<int> res(nums.size() - k + 1, 0);
+        vector<int> res;
         deque<int> dq;
         int max = nums[0];
         int j = 0;
