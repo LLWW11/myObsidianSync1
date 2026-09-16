@@ -46,10 +46,10 @@ class Solution
 public:
     static string minWindow(string s, string t)
     {
-        /*暴力法*/
+        /*暴力法
 
         string res;
-        string tmp;
+        string tmpres;
         int len = s.size() + 1;
         int cnt = 0;
         unordered_map<char, int> t_mp, s_mp;
@@ -59,20 +59,37 @@ public:
             t_mp[i]++;
         for (int i = 0; i < s.size(); i++)
         {
+            s_mp = t_mp;
             for (int j = i; j < s.size(); j++)
             {
-                tmp.push_back(s[j]);
+                tmpres.push_back(s[j]);
                 cnt++;
-                if (t.find(s[j]) != NULL)
-                    s_mp[s[j]]++;
-                if (s_mp == t_mp)
+                if (t.find(s[j]) != string::npos) // 含有的话，就加一
+                    s_mp[s[j]]--;                 // 只要判断是否所有的都<=0就行了
+                bool allNonPositive = true;       // 手动判断是否全部包含
+                for (const auto &kv : s_mp)
                 {
-                    if (len > cnt)
-                        res = tmp;
-                    len = res.size();
+                    if (kv.second > 0)
+                    {
+                        allNonPositive = false;
+                        break;
+                    }
+                }
+                if (allNonPositive) // 包含
+                {
+                    if (cnt < len)
+                    {
+                        res = tmpres;
+                        len = res.size();
+                    }
+                    break; // 包含了就别再往后找了
                 }
             }
+            tmpres.clear();
+            cnt = 0;
         }
+        return res;
+*/
 
         /*滑动窗口+哈希
         int r = 0;
