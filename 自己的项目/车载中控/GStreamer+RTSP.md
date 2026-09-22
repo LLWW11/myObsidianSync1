@@ -231,3 +231,22 @@ appsrc ──▶ queue(leaky) ──▶ jpegparse ──▶ rtpjpegpay ──▶
 3. **生命周期配对**：`media-configure`/`unprepared` 一对信号管理 appsrc 的借用与归还；`cleanup()` 逆序 unref；`g_main_context_invoke` 实现线程安全的退出——这些细节正是这类集成代码最容易踩坑的地方。
 
 顺带一提两种路线的区别：你这套是**进程内服务端**（`gst-rtsp-server`，设备自己就是 RTSP 服务器）；另一种常见路线是推到流媒体服务器（如 mediamtx/.live555），用 `gst-launch ... ! rtspclientsink location=rtsp://server:8554/camera` 或 `! udpsink`，pipeline 直接启动就开始推，不需要 media-configure 那套延迟建 pipeline 的机制。两者数据链（parse → pay → send）完全一样，只是“谁负责 RTSP 会话协议”不同。
+
+---
+
+## 五、相关链接与知识图谱贯通
+
+### 1. 车载中控项目系列
+- [[ALSA+mpg123]]：车载音频播放模块——纯 C 引擎、ALSA PCM 驱动与互斥条件变量多线程模型
+- [[AVI录像]]：车载视频录像模块——三线程流水线、V4L2 采集与 AVI RIFF 容器落盘
+
+### 2. 计算机网络与系统编程
+- [[TCP协议详解]]：RTSP 控制信道（TCP 8554）三次握手与请求响应时序
+- [[UDP协议详解]]：RTP 实时音视频数据信道（UDP 弱网无阻塞传输）与无粘包机制
+- [[Socket]]：Linux 网络套接字编程实战与字节序处理
+- [[IO多路复用]]：GLib / GStreamer 底层事件循环与高并发非阻塞 I/O 架构
+- [[Linux线程]]：专属推流工作线程、`GMainContext` 私有上下文与主从解耦
+
+### 3. 全局导航
+- [[八股文知识图谱]]：嵌入式与网络高并发全景图谱
+- [[README]]：秋招求职知识库中枢导航

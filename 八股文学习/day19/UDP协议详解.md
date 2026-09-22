@@ -219,3 +219,15 @@ close(client_fd);
 | **通信模式** | 仅支持一对一（单播） | 支持单播、广播、多播 |
 | **传输速度** | 较慢（受握手、确认和拥塞窗口制约） | 极快（无状态、即发即走） |
 | **典型应用场景** | Web 浏览 (HTTP/HTTPS)、文件传输 (FTP)、邮件 (SMTP) | 实时音视频 (WebRTC)、实时竞技游戏、DNS、DHCP、QUIC (HTTP/3) |
+
+---
+
+## 6. 相关链接与知识图谱贯通
+
+- [[TCP协议详解]]：TCP 传输层可靠保证、滑动窗口与状态机演进
+- [[TCP、UDP与Socket编程]]：Socket 编程 API 对比（stream vs dgram）、`sendto` 与 `recvfrom` 细节
+- [[Socket]]：Linux 网络编程基础实战与网络字节序转换
+- [[CAN补充]]：面向报文传输（Message-oriented）与天然无粘包特性的跨领域对照（CAN vs UDP vs TCP）
+- [[GStreamer+RTSP]]：车载流媒体推流——RTP (基于 UDP) 传输视频数据流实战
+- [[八股文知识图谱]]：嵌入式与系统开发网络协议全景网络
+

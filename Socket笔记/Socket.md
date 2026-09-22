@@ -271,3 +271,25 @@ int main() {
     return 0;
 }
 ```
+
+---
+
+## 相关链接与知识图谱贯通
+
+### 1. 网络协议与传输机制
+- [[TCP-1]]：TCP 报文段首部格式、三次握手与四次挥手生命周期详解
+- [[TCP-2]]：TCP 可靠传输、滑动窗口流量控制与拥塞控制算法
+- [[TCP协议详解]]：八股核心——三次握手时序、2MSL TIME_WAIT 状态及 SYN Flood 攻击
+- [[UDP协议详解]]：面向数据报、无连接、无粘包与 Connected UDP 机制
+
+### 2. Linux 系统编程与高并发
+- [[TCP、UDP与Socket编程]]：深入 Socket 编程 API 细节、TCP/UDP 通信模型对照
+- [[IO多路复用]]：高并发突破——从多线程/多进程阻塞模型演进到 `select`/`poll`/`epoll`
+- [[阻塞非阻塞IO与HTTP]]：五大 I/O 模型与应用层 HTTP 长短连接
+- [[LinuxIO]]：Linux 虚拟文件系统（VFS）抽象与一切皆文件（套接字作为 fd）
+- [[Linux线程]]：`pthread` 多线程编程、互斥锁与并发处理
+
+### 3. 底层机制与项目实战
+- [[大小端]]：网络字节序（大端序）与主机序转换函数（`htons`/`htonl`/`ntohs`/`ntohl`）底层原理
+- [[GStreamer+RTSP]]：车载流媒体推流——RTSP (TCP 8554) 控制会话与 RTP (UDP/TCP) 数据通道实战
+- [[八股文知识图谱]]：计算机网络与高并发 I/O 全景网络
