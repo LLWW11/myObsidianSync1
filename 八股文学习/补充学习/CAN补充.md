@@ -5,7 +5,7 @@
 ## 一、CAN 是不是字节流协议？
 
 ### 1. 核心结论
-**CAN 绝对不是字节流协议，而是典型的“面向报文 / 面向帧（Message-oriented / Frame-based）”的通信协议。**
+**CAN 不是字节流协议，而是典型的“面向报文 / 面向帧（Message-oriented / Frame-based）”的通信协议。**
 
 ### 2. 字节流协议 vs 面向报文协议
 
