@@ -341,7 +341,7 @@ int epoll_pwait(int epfd, struct epoll_event *events, int maxevents, int timeout
                               ▼
                     ┌────────────────┐
                     │ epoll_ctl      │  ← 添加 FD 到红黑树
-                    │  (EPOLL_CTL_ADD)│
+                    │ (EPOLL_CTL_ADD)│
                     └────────────────┘
                               │
                               ▼
@@ -356,8 +356,8 @@ int epoll_pwait(int epfd, struct epoll_event *events, int maxevents, int timeout
 └─────────────────────────────────────────────────────────────┘
                               │
                     ┌────────────────┐
-                    │   红黑树       │  ← 维护所有 FD
-                    │   (所有 FD)     │
+                    │   红黑树        │  ← 维护所有 FD
+                    │   (所有FD)      │
                     └────────────────┘
                               │
                               ▼
