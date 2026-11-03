@@ -66,7 +66,7 @@ module_platform_driver(my_platform_drv);
 
 ---
 
-## 三、四大核心数据结构（驱动的灵魂）
+## 三、四大核心数据结构
 
 理解这四个结构体是手写驱动的基础，它们的关联关系如下：
 
@@ -93,6 +93,7 @@ module_platform_driver(my_platform_drv);
 ## 四、字符设备驱动开发完整生命周期与代码骨架
 
 ### 1. 模块加载期 (`module_init`) — “建档落户”
+
 ```c
 static int __init my_driver_init(void)
 {
@@ -114,6 +115,7 @@ static int __init my_driver_init(void)
 ```
 
 ### 2. 运行交互期 (`file_operations`) — “收发指令”
+
 ```c
 // 1. open: 建立连接并挂钩私有数据
 static int my_open(struct inode *inode, struct file *filp)
@@ -158,6 +160,7 @@ static const struct file_operations fops = {
 ```
 
 ### 3. 模块卸载期 (`module_exit`) — “严格逆序清理”
+
 ```c
 static void __exit my_driver_exit(void)
 {
