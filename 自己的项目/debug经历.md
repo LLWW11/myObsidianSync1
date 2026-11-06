@@ -51,13 +51,13 @@
 
 第一层排查：
 
-```
+```bash
 cat /proc/bus/input/devices
 ```
 
 发现：
 
-```
+```bash
 N: Name="EP0670M09"
 H: Handlers=mouse0 event1
 ```
@@ -66,7 +66,7 @@ H: Handlers=mouse0 event1
 
 然后：
 
-```
+```bash
 hexdump /dev/input/event1
 ```
 
@@ -80,13 +80,13 @@ hexdump /dev/input/event1
 
 接着检查：
 
-```
+```bash
 ls /sys/bus/i2c/devices/
 ```
 
 发现：
 
-```
+```bash
 1-0038
 1-005d
 ```
@@ -95,7 +95,7 @@ ls /sys/bus/i2c/devices/
 
 再观察：
 
-```
+```bash
 cat /proc/interrupts
 ```
 
@@ -107,7 +107,7 @@ cat /proc/interrupts
 
 然后再比较：
 
-```
+```text
 原厂 kernel + DTB：正常
 自己裁剪 kernel + 修改 DTB：异常
 ```
@@ -185,7 +185,7 @@ Qt 显示？
 
 针对校招嵌入式 Linux，先学会下面这些已经能覆盖绝大多数追问：
 
-```
+```bash
 break / b          下断点
 run / r            运行
 continue / c       继续
@@ -206,19 +206,19 @@ watch               数据观察点
 
 编译：
 
-```
+```bash
 gcc -g -O0 ...
 ```
 
 或者 CMake：
 
-```
+```bash
 set(CMAKE_BUILD_TYPE Debug)
 ```
 
 开启 core：
 
-```
+```bash
 ulimit -c unlimited
 ```
 
@@ -230,7 +230,7 @@ Segmentation fault (core dumped)
 
 然后：
 
-```
+```bash
 gdb ./myapp core
 ```
 
@@ -260,19 +260,19 @@ p variable
 
 开发板：
 
-```
+```bash
 gdbserver :1234 ./your_app
 ```
 
 PC：
 
-```
+```bash
 arm-poky-linux-gnueabi-gdb ./your_app
 ```
 
 然后：
 
-```
+```bash
 target remote 192.168.10.50:1234
 ```
 
@@ -385,13 +385,13 @@ int main()
 
 编译：
 
-```
+```bash
 g++ -g -O0 main.cpp -o test
 ```
 
 运行：
 
-```
+```bash
 valgrind --leak-check=full \
          --show-leak-kinds=all \
          ./test
@@ -414,7 +414,7 @@ still reachable
 
 ASan 才是编译时加入 instrumentation，然后**运行程序时检测**：
 
-```
+```bash
 g++ -g -fsanitize=address test.cpp
 ```
 
@@ -480,26 +480,26 @@ Valgrind / ASan / heap profiling
 
 先：
 
-```
+```bash
 ps -T -p PID
 ```
 
 如果已经 GDB attach：
 
-```
+```bash
 gdb -p PID
 ```
 
 然后：
 
-```
+```bash
 info threads
 thread apply all bt
 ```
 
 如果看到：
 
-```
+```bash
 Thread 1 -> pthread_mutex_lock()
 Thread 2 -> pthread_mutex_lock()
 ```
@@ -508,7 +508,7 @@ Thread 2 -> pthread_mutex_lock()
 
 如果：
 
-```
+```bash
 Thread A:
 lock(mutex1)
 wait mutex2
