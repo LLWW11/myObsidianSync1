@@ -146,7 +146,7 @@ dtc -I dtb -O dts my.dtb > check.dts     # dtb → dts（反编译检查）
 tftp ${fdt_addr} my.dtb
 bootz ${loadaddr} - ${fdt_addr}          # 内核 - ramdisk占位 - dtb
 
-# 开机后验证（重要！）
+# 开机后验证
 ls /proc/device-tree/                    # 就是 dtb 的文件夹化视图
 cat /proc/device-tree/mydev-node@20ac000/compatible
 ```
