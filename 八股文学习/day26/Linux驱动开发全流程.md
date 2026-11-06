@@ -51,7 +51,7 @@ BootROM → SPL → U-Boot ──加载──> zImage + DTB ──> 内核自解
 SoC.dtsi（芯片厂商，一般不动）
    └── 包含：所有外设控制器节点（I2C、GPIO 控制器...，默认 status = "disabled"）
           ↓
-板级 Board.dts（我们改这里）
+板级 Board.dts（主要改这里）
    ├─ ① 引用控制器节点补属性：&i2c1 { status = "okay"; ... }
    ├─ ② 挂外设子节点：i2c1 下加传感器/触摸屏节点
    └─ ③ pinctrl 引脚复用（板子没在 dtsi 里配好时补）
