@@ -237,7 +237,7 @@ module_platform_driver(my_platform_drv);
 
 ---
 
-## 四、第四步：probe() 里拿资源
+## 四、第四步：`probe()`里拿资源
 
 设备树属性 → 驱动 API 对照表（背这个就够了）：
 
