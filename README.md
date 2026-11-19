@@ -90,7 +90,7 @@
 
 ### 5. Linux 系统编程与并发通信
 - [[Linux 命令]]：系统诊断与排错高频命令（`ps`, `top`, `netstat`, `lsof`, `ipcs`）
-- [[LinuxIO]]：VFS 虚拟文件系统抽象、文件描述符 fd、系统调用与标准库缓冲
+- [[Linux IO]]：VFS 虚拟文件系统抽象、文件描述符 fd、系统调用与标准库缓冲
 - [[Linux进程1]]：进程控制块 `task_struct`、`fork()` 写时复制 COW 与 `execve()`
 - [[Linux进程2]]：进程状态机、僵尸进程与孤儿进程排查、`waitpid()` 回收
 - [[进程间通信IPC]]：管道、FIFO、消息队列、共享内存 shm、信号 Signal、信号量

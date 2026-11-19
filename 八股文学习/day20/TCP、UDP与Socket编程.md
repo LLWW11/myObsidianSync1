@@ -132,5 +132,5 @@ close(fd);
 - [[TCP协议详解]] — 面向连接的流式传输与可靠性保障底层原理
 - [[阻塞非阻塞IO与HTTP]] — Socket 的阻塞与非阻塞读写模式及 HTTP 请求交互
 - [[IO多路复用]] — 单线程使用 `select`/`poll`/`epoll` 监听多个 Socket 描述符
-- [[LinuxIO]] — 文件描述符 `fd` 与一切皆文件思想下的 Socket 句柄
+- [[Linux IO]] — 文件描述符 `fd` 与一切皆文件思想下的 Socket 句柄
 - [[八股文知识图谱]] — 嵌入式八股文知识脉络全景

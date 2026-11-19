@@ -344,7 +344,7 @@ void engineStateCb(int state, void* user) {
 ### 2. Linux 系统编程与驱动底层
 - [[Linux线程]]：`pthread_mutex` 互斥锁、`pthread_cond` 条件变量与多线程同步机制
 - [[字符设备驱动完整流程]]：Linux 声卡等外设底层字符设备模型、`file_operations` 与系统调用
-- [[LinuxIO]]：VFS 虚拟文件系统抽象、文件描述符与阻塞/非阻塞 I/O 机制
+- [[Linux IO]]：VFS 虚拟文件系统抽象、文件描述符与阻塞/非阻塞 I/O 机制
 - [[缓存一致性]]：ALSA 声卡底层 DMA 环形缓冲区与 CPU 缓存一致性问题
 
 ### 3. 全局导航

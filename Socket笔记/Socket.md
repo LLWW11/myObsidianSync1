@@ -286,7 +286,7 @@ int main() {
 - [[TCP、UDP与Socket编程]]：深入 Socket 编程 API 细节、TCP/UDP 通信模型对照
 - [[IO多路复用]]：高并发突破——从多线程/多进程阻塞模型演进到 `select`/`poll`/`epoll`
 - [[阻塞非阻塞IO与HTTP]]：五大 I/O 模型与应用层 HTTP 长短连接
-- [[LinuxIO]]：Linux 虚拟文件系统（VFS）抽象与一切皆文件（套接字作为 fd）
+- [[Linux IO]]：Linux 虚拟文件系统（VFS）抽象与一切皆文件（套接字作为 fd）
 - [[Linux线程]]：`pthread` 多线程编程、互斥锁与并发处理
 
 ### 3. 底层机制与项目实战

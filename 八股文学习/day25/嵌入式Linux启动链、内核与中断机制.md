@@ -313,5 +313,5 @@ static int my_driver_probe(struct platform_device *pdev)
 - [[STM32与iMX6ULL启动流程对比]] — 单片机与应用处理器启动全流程对照
 - [[Linux内核与中断]] — 内核初始化完成后接管中断与外设调度
 - [[Linux进程1]] — 挂载根文件系统（RootFS）后启动首个用户空间进程（PID 1 init）
-- [[LinuxIO]] — VFS 虚拟文件系统与设备节点挂载
+- [[Linux IO]] — VFS 虚拟文件系统与设备节点挂载
 - [[八股文知识图谱]] — 嵌入式八股文知识脉络全景

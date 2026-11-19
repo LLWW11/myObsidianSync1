@@ -319,7 +319,7 @@ AF_UNIX → 本机 IPC（无需TCP/IP协议栈）
 ## 相关笔记
 
 - [[Linux进程1]] — 进程独立内存空间壁垒与跨进程通信必要性
-- [[LinuxIO]] — 管道（Pipe/FIFO）基于 VFS 环形缓冲区的读写操作
+- [[Linux IO]] — 管道（Pipe/FIFO）基于 VFS 环形缓冲区的读写操作
 - [[Linux线程]] — IPC 信号量与多线程互斥锁/条件变量对比
 - [[RTOS同步通信与优先级反转]] — Linux IPC 与 FreeRTOS Queue/Semaphore/Mutex 的横向映射
 - [[缓存一致性]] — 共享内存（shm）多核访问与内存屏障

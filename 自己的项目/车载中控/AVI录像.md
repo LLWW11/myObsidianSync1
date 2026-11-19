@@ -206,7 +206,7 @@ Q_EMIT recordingFinished(true, m_finalPath, ...);
 - [[GStreamer+RTSP]]：车载流媒体推流——RTSP (TCP) 状态会话与 RTP (UDP) 实时视频推流
 
 ### 2. Linux 系统与驱动底层
-- [[LinuxIO]]：Linux 虚拟文件系统（VFS）、用户缓冲区、Page Cache 与 `fsync` 物理落盘原理
+- [[Linux IO]]：Linux 虚拟文件系统（VFS）、用户缓冲区、Page Cache 与 `fsync` 物理落盘原理
 - [[字符设备驱动完整流程]]：V4L2 摄像头设备节点交互与 Linux 字符设备框架
 - [[Linux线程]]：多线程架构（采集/交换/录像）、互斥锁、条件变量与生产者-消费者模型
 
